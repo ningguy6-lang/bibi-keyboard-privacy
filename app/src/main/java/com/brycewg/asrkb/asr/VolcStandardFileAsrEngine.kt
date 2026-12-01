@@ -7,12 +7,14 @@
 package com.brycewg.asrkb.asr
 
 import android.content.Context
+import android.os.SystemClock
 import android.util.Base64
 import android.util.Log
 import com.brycewg.asrkb.R
 import com.brycewg.asrkb.store.Prefs
 import java.util.UUID
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import okhttp3.MediaType.Companion.toMediaType
@@ -22,8 +24,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
 
 /**
- * 火山引擎 ASR 2.0 录音文件识别（标准版，submit/query）引擎。
- * - stop() 后先提交任务，再轮询查询结果，最终仅回调 onFinal。
+ * 豆包普通文件识别 1.0 / 2.0。每次提交一段音频，按该段时长轮询最终结果。
  */
 class VolcStandardFileAsrEngine(
     context: Context,
@@ -41,7 +42,6 @@ class VolcStandardFileAsrEngine(
         private const val SUBMIT_URL = "https://openspeech.bytedance.com/api/v3/auc/bigmodel/submit"
         private const val QUERY_URL = "https://openspeech.bytedance.com/api/v3/auc/bigmodel/query"
         private const val MAX_POLL_ATTEMPTS = 120
-        private const val POLL_INTERVAL_MS = 1000L
     }
 
     override val uploadAudioEncodingSpec: UploadAudioEncodingSpec?
@@ -110,7 +110,7 @@ class VolcStandardFileAsrEngine(
                 }
             }
 
-            when (val result = pollResult(requestId)) {
+            when (val result = pollResult(requestId, audio.durationMs)) {
                 is QueryResult.Success -> {
                     val dt = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - t0)
                     try {
@@ -130,6 +130,8 @@ class VolcStandardFileAsrEngine(
                     listener.onError(context.getString(R.string.error_asr_timeout))
                 }
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (t: Throwable) {
             Log.e(TAG, "Failed to recognize with Volc standard file API", t)
             listener.onError(
@@ -178,8 +180,12 @@ class VolcStandardFileAsrEngine(
         }.toString()
     }
 
-    private suspend fun pollResult(requestId: String): QueryResult {
-        repeat(MAX_POLL_ATTEMPTS) {
+    private suspend fun pollResult(requestId: String, audioDurationMs: Long): QueryResult {
+        val acceptedAtMs = SystemClock.elapsedRealtime()
+        val schedule = VolcFilePollingSchedule.forDurationMs(audioDurationMs)
+        repeat(MAX_POLL_ATTEMPTS) { queryIndex ->
+            // 首查从提交成功算起；后续间隔从上一条待处理响应返回后算起。
+            delay(schedule.waitBeforeQueryMs(queryIndex, SystemClock.elapsedRealtime() - acceptedAtMs))
             val queryReq = Request.Builder()
                 .url(QUERY_URL)
                 .tag(
@@ -226,7 +232,6 @@ class VolcStandardFileAsrEngine(
                     }
                 }
             }
-            delay(POLL_INTERVAL_MS)
         }
         Log.w(TAG, "Polling timeout after $MAX_POLL_ATTEMPTS attempts for requestId=$requestId")
         return QueryResult.Timeout
@@ -247,5 +252,31 @@ class VolcStandardFileAsrEngine(
     } catch (t: Throwable) {
         Log.e(TAG, "Failed to parse standard file ASR result")
         ""
+    }
+}
+
+internal enum class VolcFilePollingSchedule(
+    private val waitsMs: LongArray,
+    private val slowAfterMs: Long = 5_000L,
+    private val slowIntervalMs: Long = 1_000L
+) {
+    UpTo10Seconds(longArrayOf(200, 50, 100, 200, 350, 500)),
+    UpTo30Seconds(longArrayOf(350, 100, 200, 350, 500)),
+    UpTo90Seconds(longArrayOf(600, 400, 500)),
+    Over90Seconds(longArrayOf(1_000), slowAfterMs = 15_000L, slowIntervalMs = 1_500L);
+
+    fun waitBeforeQueryMs(queryIndex: Int, elapsedSinceSubmitMs: Long): Long = when {
+        queryIndex == 0 -> waitsMs.first()
+        elapsedSinceSubmitMs >= slowAfterMs -> slowIntervalMs
+        else -> waitsMs[queryIndex.coerceAtMost(waitsMs.lastIndex)]
+    }
+
+    companion object {
+        fun forDurationMs(durationMs: Long): VolcFilePollingSchedule = when {
+            durationMs <= 10_000L -> UpTo10Seconds
+            durationMs <= 30_000L -> UpTo30Seconds
+            durationMs <= 90_000L -> UpTo90Seconds
+            else -> Over90Seconds
+        }
     }
 }
