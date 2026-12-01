@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn_cancel">Cancel</string>
+    <string name="download_source_title">Select Download Source</string>
+    <string name="download_source_github_official">GitHub (official)</string>
+    <string name="error_open_browser">Unable to open browser</string>
+</resources>

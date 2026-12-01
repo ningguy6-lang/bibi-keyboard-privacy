@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modified for the independent BiBi Keyboard Privacy edition. -->
+<resources>
+    <string name="ext_btn_clipboard">剪贴板</string>
+    <string name="cd_clipboard_back">返回</string>
+    <string name="cd_clipboard_delete">删除</string>
+    <string name="clip_count_format">%1$d 条记录</string>
+    <string name="clip_delete_before_1h">1 小时之前</string>
+    <string name="clip_delete_before_24h">24 小时之前</string>
+    <string name="clip_delete_before_7d">7 天之前</string>
+    <string name="clip_delete_all_non_pinned">全部非固定记录</string>
+    <string name="clip_pinned">已固定</string>
+    <string name="clip_unpinned">已取消固定</string>
+    <string name="clip_deleted">已删除</string>
+    <string name="clip_cannot_delete_pinned">该记录已固定，请右滑取消固定</string>
+    <string name="clip_swipe_delete">删除</string>
+    <string name="clip_swipe_pin">固定</string>
+    <string name="clip_swipe_unpin">取消固定</string>
+</resources>

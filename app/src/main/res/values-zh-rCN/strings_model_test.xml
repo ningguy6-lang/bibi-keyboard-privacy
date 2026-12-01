@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="model_test_title">测试模型</string>
+    <string name="model_test_cloud_hint">将内置的“一、二、三”样音发给当前服务商，可能消耗账户额度。</string>
+    <string name="model_test_local_hint">用内置的“一、二、三”样音在本机识别。</string>
+    <string name="model_test_ai_hint">测试会向当前服务商发送一条内置短句，可能消耗账户额度。</string>
+    <string name="model_test_running">正在测试%1$s…</string>
+    <string name="model_test_config">请检查服务地址、模型名称和所需密钥是否已填好。</string>
+    <string name="model_test_local_missing">请先安装当前选择的离线模型。</string>
+    <string name="model_test_first_text">从开始到首段文字　%1$d 毫秒</string>
+    <string name="model_test_after_audio">样音发完到最终结果　%1$d 毫秒</string>
+    <string name="model_test_inference">识别请求耗时　%1$d 毫秒</string>
+    <string name="model_test_transcript">识别结果　%1$s</string>
+    <string name="model_test_quota">请检查账户余额、可用额度和请求频率。</string>
+    <string name="model_test_not_found">请检查服务地址、模型名称及模型访问权限。</string>
+    <string name="model_test_timeout">等待模型响应超时。</string>
+    <string name="model_test_service_error">服务端发生错误，请稍后再试。</string>
+    <string name="model_test_rejected">服务端拒绝了此次请求，请检查模型设置。</string>
+    <string name="model_test_empty">模型返回了空文本。</string>
+    <string name="model_test_failed">测试失败，请检查所选模型和连接。</string>
+    <string name="model_test_ready">流式连接就绪　%1$d 毫秒</string>
+    <string name="model_test_headers">请求发出到首个响应头　%1$d 毫秒</string>
+</resources>

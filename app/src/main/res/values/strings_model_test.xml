@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="model_test_title">Test model</string>
+    <string name="model_test_cloud_hint">Send the built-in Mandarin sample “one, two, three” to the selected service. Provider charges may apply.</string>
+    <string name="model_test_local_hint">Recognize the built-in Mandarin sample “one, two, three” on this device.</string>
+    <string name="model_test_ai_hint">The test sends a short built-in message to the selected service. Provider charges may apply.</string>
+    <string name="model_test_running">Testing %1$s…</string>
+    <string name="model_test_config">Check the service address, model and required credentials.</string>
+    <string name="model_test_local_missing">Install the selected offline model before testing.</string>
+    <string name="model_test_first_text">First text from start · %1$d ms</string>
+    <string name="model_test_after_audio">After the last audio frame · %1$d ms</string>
+    <string name="model_test_inference">Recognition request · %1$d ms</string>
+    <string name="model_test_transcript">Recognized text · %1$s</string>
+    <string name="model_test_quota">Check the account balance, quota and rate limits.</string>
+    <string name="model_test_not_found">Check the service address, model name and model access.</string>
+    <string name="model_test_timeout">The model did not respond in time.</string>
+    <string name="model_test_service_error">The service encountered an error. Try again later.</string>
+    <string name="model_test_rejected">The service rejected this request. Check the model settings.</string>
+    <string name="model_test_empty">The model returned no text.</string>
+    <string name="model_test_failed">The test failed. Check the selected model and connection.</string>
+    <string name="model_test_ready">Streaming session ready · %1$d ms</string>
+    <string name="model_test_headers">First response headers · %1$d ms</string>
+</resources>

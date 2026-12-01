@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn_cancel">閉じる</string>
+    <string name="download_source_title">ダウンロードソースを選択</string>
+    <string name="download_source_github_official">GitHub（公式）</string>
+    <string name="error_open_browser">ブラウザを開けません</string>
+</resources>

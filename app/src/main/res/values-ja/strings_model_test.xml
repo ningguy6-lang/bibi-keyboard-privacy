@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="model_test_title">モデルをテスト</string>
+    <string name="model_test_cloud_hint">内蔵の中国語音声「一、二、三」を選択中のサービスに送信します。利用料金が発生する場合があります。</string>
+    <string name="model_test_local_hint">内蔵の中国語音声「一、二、三」を端末上で認識します。</string>
+    <string name="model_test_ai_hint">内蔵の短文を選択中のサービスに送信します。利用料金が発生する場合があります。</string>
+    <string name="model_test_running">%1$s をテスト中…</string>
+    <string name="model_test_config">サービスの URL、モデル名、必要な認証情報を確認してください。</string>
+    <string name="model_test_local_missing">選択したオフラインモデルを先にインストールしてください。</string>
+    <string name="model_test_first_text">開始から最初のテキストまで　%1$d ミリ秒</string>
+    <string name="model_test_after_audio">音声送信完了から最終結果まで　%1$d ミリ秒</string>
+    <string name="model_test_inference">認識リクエスト　%1$d ミリ秒</string>
+    <string name="model_test_transcript">認識結果　%1$s</string>
+    <string name="model_test_quota">残高、利用枠、リクエスト頻度を確認してください。</string>
+    <string name="model_test_not_found">URL、モデル名、モデルのアクセス権を確認してください。</string>
+    <string name="model_test_timeout">モデルの応答がタイムアウトしました。</string>
+    <string name="model_test_service_error">サーバーでエラーが発生しました。後でもう一度試してください。</string>
+    <string name="model_test_rejected">リクエストが拒否されました。モデル設定を確認してください。</string>
+    <string name="model_test_empty">モデルからテキストが返されませんでした。</string>
+    <string name="model_test_failed">テストに失敗しました。モデルと接続を確認してください。</string>
+    <string name="model_test_ready">ストリーミングの準備完了　%1$d ミリ秒</string>
+    <string name="model_test_headers">送信から最初の応答ヘッダーまで　%1$d ミリ秒</string>
+</resources>

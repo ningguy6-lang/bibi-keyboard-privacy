@@ -1,0 +1,159 @@
+<!-- Modified for the independent BiBi Keyboard Privacy edition. -->
+<resources>
+    <!-- Floating ball related strings -->
+
+    <string name="title_floating_settings">More Input Methods</string>
+    <string name="section_floating_basic">Floating Ball Recording Mode</string>
+    <string name="section_volume_key_recording">Volume Key Recording Mode</string>
+    <string name="section_shake_recording">Shake Recording Mode</string>
+    <string name="label_shake_recording">Shake to start or stop recording</string>
+    <string name="label_shake_recording_sensitivity">Shake sensitivity</string>
+    <string name="label_floating_recording_feedback">Feedback when recording starts or stops</string>
+    <string name="section_floating_recording_shared">Shared recording settings</string>
+    <string name="toast_need_recording_overlay_perm">Grant display over other apps permission to enable the recording screen animation.</string>
+    <string name="section_floating_compat">Advanced</string>
+    <string name="section_floating_keep_alive">Background Keep-Alive</string>
+    <string name="label_floating_only_when_ime_visible">Only show floating ball when keyboard is visible</string>
+    <string name="label_floating_hold_to_record">Hold the floating ball to record</string>
+    <string name="label_floating_direct_drag">Drag to move the floating ball</string>
+    <string name="label_floating_recording_screen_anim">Show screen animation while recording</string>
+    <string name="label_floating_alpha">Floating ball transparency</string>
+    <string name="label_floating_size">Floating ball size</string>
+    <string name="toast_need_overlay_perm">Please grant "Display over other apps" in system settings to enable the floating ball</string>
+    <string name="label_floating_asr">Use floating ball for voice recognition</string>
+    <string name="label_floating_keep_alive_foreground">Keep alive with a foreground service</string>
+    <string name="label_request_battery_whitelist">Request battery optimization whitelist</string>
+    <string name="label_floating_ime_bridge">IME Hook module</string>
+    <string name="label_ime_bridge_pcm_recording">Record inside bridged IME</string>
+    <string name="label_floating_ime_bridge_status">IME Hook module status</string>
+    <string name="status_floating_ime_bridge_unknown">Tap to refresh</string>
+    <string name="status_floating_ime_bridge_unknown_target">current keyboard</string>
+    <string name="status_floating_ime_bridge_disabled">Disabled</string>
+    <string name="status_floating_ime_bridge_ready">Ready: %1$s</string>
+    <string name="status_floating_ime_bridge_hidden">Detected, keyboard hidden: %1$s</string>
+    <string name="status_floating_ime_bridge_waiting">Detected, waiting for input field: %1$s</string>
+    <string name="status_floating_ime_bridge_no_active_ime">No active keyboard. Select and open a bridged keyboard first.</string>
+    <string name="status_floating_ime_bridge_no_input_connection">No active input connection: %1$s. Tap a text field and keep the keyboard open.</string>
+    <string name="status_floating_ime_bridge_pcm_unsupported">Recording area unavailable in %1$s. Enable it in the bridge module settings, or check microphone permission and keyboard window support.</string>
+    <string name="status_floating_ime_bridge_not_found">No bridge response: %1$s</string>
+    <string name="status_floating_ime_bridge_sensitive">Sensitive field blocked: %1$s</string>
+    <string name="status_floating_ime_bridge_error">Bridge error in %1$s: %2$s</string>
+    <string name="status_floating_ime_bridge_recording_enabled">IME-side recording: enabled</string>
+    <string name="status_floating_ime_bridge_recording_disabled">IME-side recording: disabled. Bridge text insertion can still stay enabled.</string>
+    <string name="status_floating_ime_bridge_module_summary">Module: %1$s · Recording area: %2$s</string>
+    <string name="status_floating_ime_bridge_module_unknown">unknown version</string>
+    <string name="status_floating_ime_bridge_pcm_supported">available</string>
+    <string name="status_floating_ime_bridge_pcm_not_supported">unavailable</string>
+    <string name="status_floating_ime_bridge_input_summary">IME visible: %1$s · input connection: %2$s · sensitive field: %3$s</string>
+    <string name="status_floating_ime_bridge_yes">yes</string>
+    <string name="status_floating_ime_bridge_no">no</string>
+    <string name="status_floating_ime_bridge_last_failure">Last failure: %1$s</string>
+    <string name="status_floating_ime_bridge_last_failure_mic_permission">Last failure: target keyboard cannot record audio. Check its microphone permission. (%1$s)</string>
+    <string name="status_floating_ime_bridge_last_failure_injection_unsupported">Last failure: this keyboard window does not support the generic bottom trigger. (%1$s)</string>
+    <string name="floating_ime_bridge_sensitive_field">Sensitive input field blocked. Text was not inserted.</string>
+    <string name="floating_ime_bridge_insert_failed">IME bridge insertion failed: %1$s</string>
+    <string name="toast_need_accessibility_perm">Please enable Accessibility Service in system settings to support this feature</string>
+    <string name="label_volume_key_recording">Use volume keys for voice recognition</string>
+    <string name="label_volume_key_recording_mode">Volume key action</string>
+    <string name="option_volume_key_up_toggle">Volume+ starts / stops recording</string>
+    <string name="option_volume_key_down_toggle">Volume- starts / stops recording</string>
+    <string name="option_volume_key_up_start_down_stop">Volume+ starts, Volume- stops</string>
+    <string name="option_volume_key_down_start_up_stop">Volume- starts, Volume+ stops</string>
+    <string name="option_shake_sensitivity_very_sensitive">Very sensitive</string>
+    <string name="option_shake_sensitivity_sensitive">Sensitive</string>
+    <string name="option_shake_sensitivity_default">Default</string>
+    <string name="option_shake_sensitivity_conservative">Conservative</string>
+    <string name="option_shake_sensitivity_very_conservative">Very conservative</string>
+    <string name="label_floating_recording_status_toast">Recording status reminder</string>
+    <string name="label_floating_recording_stop_on_ime_hidden">Stop recording when keyboard disappears</string>
+    <string name="toast_volume_key_recording_started">Recording started</string>
+    <string name="toast_volume_key_recording_stopped">Recording stopped</string>
+    <string name="cd_floating_asr">Floating ball voice recognition</string>
+    <string name="cd_floating_edge_handle">Show floating ball</string>
+    <string name="toast_battery_whitelist_already">Already ignoring battery optimizations</string>
+    <string name="toast_battery_whitelist_failed">Failed to request battery whitelist</string>
+    <string name="toast_floating_recording_foreground_failed">Unable to start microphone foreground service. Open the app once, then try again.</string>
+
+    <!-- Floating ASR status messages -->
+    <string name="floating_asr_error">Recognition failed: %1$s</string>
+    <string name="floating_asr_copied">Copied to clipboard</string>
+    <string name="accessibility_service_description">On Android 13 and later, the Accessibility Service inserts dictation results into the focused text field and handles enabled volume-key and shake shortcuts.</string>
+
+    <!-- Floating radial menu -->
+    <string name="label_radial_switch_asr">Switch ASR provider</string>
+    <string name="label_radial_switch_ime">Switch input method</string>
+    <string name="label_radial_move">Move floating ball</string>
+    <string name="label_radial_postproc">Toggle AI polish</string>
+    <string name="label_radial_switch_prompt">Switch AI polish prompt</string>
+    <string name="label_radial_clipboard_upload">Upload Clipboard</string>
+    <string name="label_radial_clipboard_pull">Pull Clipboard</string>
+    <string name="label_radial_toggle_silence_autostop">Toggle auto-stop on silence</string>
+    <string name="label_radial_open_history">ASR History</string>
+    <string name="label_radial_open_settings">Settings</string>
+    <string name="label_choose_asr_vendor">Choose ASR provider</string>
+    <string name="toast_move_mode_on">Move mode enabled. Tap the ball to exit.</string>
+    <string name="label_reset_floating_position">Reset floating ball position</string>
+    <string name="toast_floating_position_reset">Floating ball position reset</string>
+
+    <string name="notif_channel_floating_keep_alive">Background keep-alive</string>
+    <string name="notif_channel_floating_keep_alive_desc">Keeps the app running with a persistent notification.</string>
+    <string name="notif_floating_keep_alive_title">%1$s running</string>
+    <string name="notif_floating_keep_alive_desc">Today %1$d chars · %2$s · Polish %3$s</string>
+    <string name="notif_floating_keep_alive_postproc_enabled">enabled</string>
+    <string name="notif_floating_keep_alive_postproc_disabled">disabled</string>
+    <string name="notif_channel_floating_recording">Floating recording</string>
+    <string name="notif_channel_floating_recording_desc">Shows recording status while the floating ball uses the microphone.</string>
+    <string name="notif_floating_recording_title">%1$s is recording</string>
+    <string name="notif_floating_recording_desc">Floating voice recognition is listening.</string>
+
+    <!-- ============================================== -->
+    <!-- Floating Settings - Feature Explanations -->
+    <!-- ============================================== -->
+
+    <!-- Floating ASR -->
+    <string name="feature_floating_asr_off_desc">The floating ball is hidden. You can still use voice input from BiBi Keyboard.</string>
+    <string name="feature_floating_asr_on_desc">Shows a voice-input floating ball over other apps, so recognition can start while the keyboard is hidden. Overlay permission is required; volume-key control and some text-entry methods also need Accessibility or the IME bridge.</string>
+
+    <!-- Floating only when IME visible -->
+    <string name="feature_floating_only_when_ime_visible_off_desc">The floating ball remains visible even when the keyboard is hidden.</string>
+    <string name="feature_floating_only_when_ime_visible_on_desc">The floating ball is automatically hidden when the keyboard is hidden and shown when the keyboard appears. Keyboard state can be detected by Accessibility or by an active IME bridge.</string>
+
+    <!-- Hold floating ball to record -->
+    <string name="feature_floating_hold_to_record_off_desc">Tap the floating ball to start recording, then tap it again to stop.</string>
+    <string name="feature_floating_hold_to_record_on_desc">Press and hold the floating ball to record, then release to stop. Opening the menu or moving the ball requires a longer drag and cancels the current recording.</string>
+
+    <!-- Floating direct drag -->
+    <string name="feature_floating_direct_drag_off_desc">Moving the floating ball requires long-pressing to enter move mode or using the menu.</string>
+    <string name="feature_floating_direct_drag_on_desc">You can drag the floating ball directly to reposition it.</string>
+
+    <!-- Floating recording fullscreen animation -->
+    <string name="feature_floating_recording_screen_anim_off_desc">Floating ball, volume key, and shake recording do not show a screen animation.</string>
+    <string name="feature_floating_recording_screen_anim_on_desc">Floating ball, volume key, and shake recording show a color ribbon that reacts to volume, then a loading animation until recognition finishes. Touches pass through. Requires display over other apps permission.</string>
+
+    <!-- Volume key recording -->
+    <string name="feature_volume_key_recording_off_desc">Volume keys keep their normal system behavior and will not control recording.</string>
+    <string name="feature_volume_key_recording_on_desc">When a keyboard is visible, the Accessibility Service listens for volume key clicks to start or stop voice recognition. Long-press volume keys are not used.</string>
+    <string name="feature_floating_recording_status_toast_off_desc">Floating ball, volume key, and shake recording do not show start or stop reminders. Error prompts are unaffected.</string>
+    <string name="feature_floating_recording_status_toast_on_desc">Shows a short toast when floating ball, volume key, or shake recording starts or stops.</string>
+    <string name="feature_floating_recording_stop_on_ime_hidden_off_desc">Floating ball, volume key, and shake recording continue when the keyboard disappears. Other recording stop rules still apply.</string>
+    <string name="feature_floating_recording_stop_on_ime_hidden_on_desc">Floating ball, volume key, and shake recording stop when the keyboard disappears, detected by accessibility or the input method bridge.</string>
+    <string name="feature_shake_recording_off_desc">Shaking the phone does not control recording.</string>
+    <string name="feature_shake_recording_on_desc">When a keyboard is visible, shake the phone once to start recording and shake it again to stop. This uses the Accessibility Service and does not trigger when the keyboard is hidden.</string>
+    <string name="option_recording_feedback_off">Off</string>
+    <string name="option_recording_feedback_sound">Sound</string>
+    <string name="option_recording_feedback_vibration">Vibration</string>
+    <string name="option_recording_feedback_sound_and_vibration">Sound + vibration</string>
+
+    <string name="feature_floating_ime_bridge_off_desc">Stops accepting all Hook linkage requests. Non-Hook features of the main keyboard and floating ball are unaffected.</string>
+    <string name="feature_floating_ime_bridge_on_desc">Uses a compatible LSPosed/LSPatch module to detect keyboard visibility, insert text, and record audio.</string>
+    <string name="feature_ime_bridge_pcm_recording_off_desc">The bridge can still enter recognition results, but long-press recording inside a third-party keyboard is unavailable.</string>
+    <string name="feature_ime_bridge_pcm_recording_on_desc">You can long-press to record in a compatible third-party keyboard and send the recording to BiBi Keyboard for recognition. If recording fails, it does not automatically switch to the floating ball or this app\'s microphone.</string>
+
+
+    <!-- Floating keep alive -->
+    <string name="feature_floating_keep_alive_off_desc">The app is more likely to be stopped after running in the background for a while, so floating-ball and volume-key features may become unavailable.</string>
+    <string name="feature_floating_keep_alive_on_desc">Shows an ongoing notification to help keep floating-ball and volume-key features available in the background. Some phones may still require battery settings changes.</string>
+    <string name="floating_no_writable_editor">Open an editable field on Android 13 or newer to use floating dictation.</string>
+    <string name="floating_privacy_input_description">Floating dictation writes directly to the active input field on Android 13 or newer.</string>
+    <string name="dictation_sensitive_editor">Voice input is off in sensitive fields.</string>
+</resources>

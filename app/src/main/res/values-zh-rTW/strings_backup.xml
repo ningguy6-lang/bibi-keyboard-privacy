@@ -1,0 +1,70 @@
+<!-- Modified for the independent BiBi Keyboard Privacy edition. -->
+<resources>
+    <!-- 備份設定相關字串 - Backup settings related strings -->
+
+    <!-- Backup settings -->
+    <string name="title_backup_settings">備份與還原</string>
+    <string name="btn_open_backup_settings">備份與還原</string>
+    <string name="section_file_backup">本機加密檔案</string>
+    <string name="btn_export_to_file">匯出加密外觀設定</string>
+    <string name="btn_import_from_file">還原加密外觀設定</string>
+
+    <string name="toast_export_success">已匯出：%1$s</string>
+    <string name="toast_export_failed">匯出失敗</string>
+    <string name="toast_import_success">匯入成功，已套用</string>
+    <string name="toast_import_failed">匯入失敗或格式不正確</string>
+
+    <string name="tip_backup_appearance_only">僅匯入和匯出設定主題、介面風格和應用程式圖示。</string>
+    <string name="section_webdav_sync">WebDAV 換機備份</string>
+    <string name="hint_webdav_url">HTTPS WebDAV 位址</string>
+    <string name="hint_webdav_username">使用者名稱（可選）</string>
+    <string name="hint_webdav_password">WebDAV 登入密碼（視需要填寫）</string>
+    <string name="btn_webdav_upload">上傳</string>
+    <string name="btn_webdav_download">恢復</string>
+    <string name="toast_webdav_upload_success">已上傳到 WebDAV</string>
+    <string name="webdav_manual_backup_description">可遷移設定、模型組態、提示詞、已儲存的聽寫與錄音、剪貼簿文字記錄、手動診斷記錄，以及已安裝的語音與翻譯模型。上傳前在本機加密，換機時用相同的檔案密碼還原。</string>
+    <string name="webdav_invalid_https_url">請輸入 HTTPS WebDAV 位址。</string>
+    <string name="webdav_operation_failed">WebDAV 操作未完成，請檢查網路、伺服器權限與剩餘儲存空間。</string>
+    <string name="webdav_creating_device_backup">正在加密並上傳完整備份…</string>
+    <string name="webdav_restoring_device_backup">正在下載、驗證並還原完整備份…</string>
+    <string name="webdav_clipboard_title">WebDAV 剪貼簿</string>
+    <string name="webdav_clipboard_description">確認上傳後，目前的剪貼簿文字會加密傳送到上方的 WebDAV。下載的文字可先預覽，再決定是否複製。</string>
+    <string name="webdav_clipboard_upload">上傳剪貼簿文字</string>
+    <string name="webdav_clipboard_download">取得剪貼簿文字</string>
+    <string name="webdav_clipboard_destination">將目前的剪貼簿文字加密後上傳至 %1$s？</string>
+    <string name="webdav_clipboard_no_text">目前剪貼簿沒有可上傳的普通文字。</string>
+    <string name="webdav_clipboard_uploaded">已將剪貼簿文字上傳至 WebDAV。</string>
+    <string name="webdav_clipboard_empty_remote">WebDAV 上沒有可取得的剪貼簿文字。</string>
+    <string name="webdav_clipboard_copy">複製到剪貼簿</string>
+    <string name="webdav_encryption_password">檔案加密密碼</string>
+    <string name="webdav_repeat_password">確認加密密碼（上傳時填寫）</string>
+    <string name="webdav_password_required">請先設定檔案加密密碼，再上傳。</string>
+    <string name="webdav_password_mismatch">兩次輸入的加密密碼不一致，請重新確認後上傳。</string>
+    <string name="webdav_unreadable_file">無法讀取檔案。請檢查加密密碼是否正確、檔案是否完整。</string>
+    <string name="webdav_restore_password">請輸入備份時設定的檔案加密密碼。</string>
+    <string name="webdav_device_missing">此 WebDAV 目錄中找不到完整備份。</string>
+    <string name="webdav_include_api_keys">備份服務商 API Key</string>
+    <string name="webdav_device_upload">上傳完整備份</string>
+    <string name="webdav_device_restore">還原完整備份</string>
+    <string name="webdav_upload_confirmation">要將含有已儲存記錄及離線模型的完整備份上傳到 %1$s 嗎？%2$s</string>
+    <string name="webdav_keys_included">這次包含服務商金鑰。</string>
+    <string name="webdav_keys_omitted">本次排除模型設定裡的服務商金鑰。提示詞和已儲存的記錄會依原樣備份。</string>
+    <string name="webdav_restore_confirmation">要以備份取代本機設定、記錄、錄音及離線模型嗎？備份中的金鑰會儲存於本機金鑰庫。若備份沒有金鑰，僅保留符合原服務位址和組態的本機金鑰。</string>
+    <string name="webdav_device_restored">完整備份已還原。重新開啟輸入法即可使用還原的設定。</string>
+
+    <string name="file_save_device">匯出加密完整備份</string>
+    <string name="file_restore_device">從檔案還原完整備份</string>
+    <string name="file_backup_description">完整備份包含設定、模型設定檔、提示詞、已儲存的記錄與錄音，以及離線模型。本機和 WebDAV 的完整備份都可在這裡以原密碼還原。也可單獨備份主題、介面風格和圖示。</string>
+    <string name="file_save_layout">匯出加密配置</string>
+    <string name="file_restore_layout">匯入加密配置</string>
+    <string name="file_edit_layout_json">編輯配置 JSON</string>
+    <string name="file_layout_loaded">配置已載入，點選「儲存」即可套用。</string>
+    <string name="file_save_diagnostics">匯出加密診斷記錄</string>
+    <string name="file_share_diagnostics">分享加密診斷記錄</string>
+    <string name="file_view_diagnostics">檢視加密診斷記錄</string>
+    <string name="file_repeat_password">確認檔案密碼</string>
+    <string name="file_password_mismatch">兩次輸入的密碼不一致。</string>
+    <string name="file_unreadable">無法開啟。請確認密碼、檔案是否完整，以及選取的檔案類型。</string>
+    <string name="file_processing">正在處理加密檔案…</string>
+    <string name="file_saved">加密檔案已儲存。</string>
+</resources>

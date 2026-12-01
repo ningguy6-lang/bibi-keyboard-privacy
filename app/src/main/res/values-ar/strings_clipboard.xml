@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modified for the independent BiBi Keyboard Privacy edition. -->
+<resources>
+    <string name="ext_btn_clipboard">الحافظة</string>
+    <string name="cd_clipboard_back">رجوع</string>
+    <string name="cd_clipboard_delete">حذف</string>
+    <string name="clip_count_format">%1$d عنصر</string>
+    <string name="clip_delete_before_1h">قبل ساعة</string>
+    <string name="clip_delete_before_24h">قبل 24 ساعة</string>
+    <string name="clip_delete_before_7d">قبل 7 أيام</string>
+    <string name="clip_delete_all_non_pinned">كل غير المثبّت</string>
+    <string name="clip_pinned">مثبّت</string>
+    <string name="clip_unpinned">أُلغي التثبيت</string>
+    <string name="clip_deleted">محذوف</string>
+    <string name="clip_cannot_delete_pinned">مثبّت. اسحب يميناً لإلغاء التثبيت</string>
+    <string name="clip_swipe_delete">حذف</string>
+    <string name="clip_swipe_pin">تثبيت</string>
+    <string name="clip_swipe_unpin">إلغاء التثبيت</string>
+</resources>

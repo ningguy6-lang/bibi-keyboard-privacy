@@ -1,0 +1,718 @@
+// Modified for the independent BiBi Keyboard Privacy edition.
+/**
+ * Compose 悬浮球设置页。
+ *
+ * 归属模块：ui/settings/compose/screens
+ */
+@file:Suppress("FunctionName")
+
+package com.brycewg.asrkb.ui.settings.compose.screens
+
+import android.content.Intent
+import android.os.Build
+import android.provider.Settings
+import android.util.Log
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.core.net.toUri
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.brycewg.asrkb.R
+import com.brycewg.asrkb.imebridge.ImeBridgeClient
+import com.brycewg.asrkb.store.Prefs
+import com.brycewg.asrkb.ui.AsrAccessibilityService
+import com.brycewg.asrkb.ui.floating.FloatingServiceManager
+import com.brycewg.asrkb.ui.floating.floatingAsrNeedsAccessibility as policyFloatingAsrNeedsAccessibility
+import com.brycewg.asrkb.ui.floating.floatingInputNeedsAccessibility as policyFloatingInputNeedsAccessibility
+import com.brycewg.asrkb.ui.settings.compose.components.SettingsFeatureExplainerDialog
+import com.brycewg.asrkb.ui.settings.compose.components.SettingsFeatureExplainerDialogState
+import com.brycewg.asrkb.ui.settings.compose.components.SettingsLazyColumn
+import com.brycewg.asrkb.ui.settings.compose.components.SettingsMessageDialog
+import com.brycewg.asrkb.ui.settings.compose.components.SettingsMessageDialogState
+import com.brycewg.asrkb.ui.settings.compose.components.SettingsPreference
+import com.brycewg.asrkb.ui.settings.compose.components.settingsFeatureExplainerDialogState
+import com.brycewg.asrkb.ui.settings.compose.core.BibiUiMode
+import com.brycewg.asrkb.ui.settings.compose.core.SettingsActionController
+import com.brycewg.asrkb.ui.settings.compose.core.SettingsLayoutMetrics
+import com.brycewg.asrkb.ui.settings.compose.model.DropdownOption
+import com.brycewg.asrkb.ui.settings.compose.model.SettingsEntry
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+private const val FLOATING_TAG = "FloatingSettingsScreen"
+
+@Composable
+fun FloatingSettingsScreen(
+    uiMode: BibiUiMode,
+    onBack: () -> Unit,
+    actions: SettingsActionController
+) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val appContext = context.applicationContext
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val prefs = remember(appContext) { Prefs(appContext) }
+    val serviceManager = remember(appContext) { FloatingServiceManager(appContext) }
+    val imeBridgeClient = remember(appContext) { ImeBridgeClient(appContext) }
+    val scope = rememberCoroutineScope()
+    var uiState by remember(appContext) { mutableStateOf(FloatingSettingsUiState.placeholder) }
+    var imeBridgeStatusText by remember(appContext) { mutableStateOf("") }
+    var settingsLoaded by remember(appContext) { mutableStateOf(false) }
+    var pendingAsrEnable by remember { mutableStateOf(false) }
+    var pendingAsrPermission by remember { mutableStateOf<FloatingPermissionRequest?>(null) }
+    var pendingVolumeKeyEnable by remember { mutableStateOf(false) }
+    var pendingShakeEnable by remember { mutableStateOf(false) }
+    var autoAccessibilityRequested by remember { mutableStateOf(false) }
+    var featureExplainerDialog by remember { mutableStateOf<SettingsFeatureExplainerDialogState?>(null) }
+    var messageDialog by remember { mutableStateOf<SettingsMessageDialogState?>(null) }
+
+    suspend fun loadUiState(): FloatingSettingsUiState = withContext(Dispatchers.IO) {
+        FloatingSettingsUiState.fromPrefs(prefs)
+    }
+
+    fun applyUiState(next: FloatingSettingsUiState) {
+        if (uiState != next) uiState = next
+    }
+
+    LaunchedEffect(prefs) {
+        applyUiState(loadUiState())
+        settingsLoaded = true
+    }
+
+    fun refreshState() {
+        scope.launch {
+            applyUiState(loadUiState())
+        }
+    }
+
+    fun requestOverlayPermission() {
+        try {
+            val intent = Intent(
+                Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                "package:${context.packageName}".toUri()
+            )
+            context.startActivity(intent)
+        } catch (e: Throwable) {
+            Log.e(FLOATING_TAG, "Failed to request overlay permission", e)
+        }
+    }
+
+    fun requestAccessibilityPermission() {
+        try {
+            context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+        } catch (e: Throwable) {
+            Log.e(FLOATING_TAG, "Failed to request accessibility permission", e)
+        }
+    }
+
+    fun showFloatingMessage(messageRes: Int) {
+        messageDialog = SettingsMessageDialogState(
+            title = context.getString(R.string.title_floating_settings),
+            message = context.getString(messageRes),
+            confirmText = context.getString(android.R.string.ok)
+        )
+    }
+
+    fun showOverlayPermissionMessage() {
+        showFloatingMessage(R.string.toast_need_overlay_perm)
+    }
+
+    fun showAccessibilityPermissionMessage() {
+        showFloatingMessage(R.string.toast_need_accessibility_perm)
+    }
+
+    fun floatingAsrNeedsAccessibilityWhenEnabled(): Boolean = !uiState.imeBridgeEnabled
+
+    fun floatingAsrNeedsAccessibility(): Boolean = policyFloatingAsrNeedsAccessibility(
+        floatingEnabled = uiState.asrEnabled,
+        imeBridgeEnabled = uiState.imeBridgeEnabled
+    )
+
+    fun floatingInputNeedsAccessibility(): Boolean = policyFloatingInputNeedsAccessibility(
+        floatingEnabled = uiState.asrEnabled,
+        volumeKeyEnabled = uiState.volumeKeyRecordingEnabled,
+        imeBridgeEnabled = uiState.imeBridgeEnabled,
+        shakeRecordingEnabled = uiState.shakeRecordingEnabled
+    )
+
+    fun refreshImeBridgeStatus() {
+        scope.launch {
+            val result = withContext(Dispatchers.IO) {
+                imeBridgeClient.queryStatus()
+            }
+            imeBridgeStatusText = formatImeBridgeStatus(
+                context = context,
+                result = result,
+                bridgeEnabled = uiState.imeBridgeEnabled
+            )
+        }
+    }
+
+    LaunchedEffect(
+        settingsLoaded,
+        uiState.asrEnabled,
+        uiState.volumeKeyRecordingEnabled,
+        uiState.shakeRecordingEnabled,
+        uiState.imeBridgeEnabled,
+        uiState.onlyWhenImeVisible
+    ) {
+        if (!settingsLoaded || autoAccessibilityRequested) return@LaunchedEffect
+        if (floatingInputNeedsAccessibility() && !isAccessibilityServiceEnabled(context)) {
+            autoAccessibilityRequested = true
+            requestAccessibilityPermission()
+        }
+    }
+
+    LaunchedEffect(settingsLoaded, uiState.imeBridgeEnabled) {
+        if (!settingsLoaded) return@LaunchedEffect
+        if (shouldQueryImeBridgeStatus(uiState.imeBridgeEnabled)) {
+            refreshImeBridgeStatus()
+        } else {
+            imeBridgeStatusText = context.getString(R.string.status_floating_ime_bridge_disabled)
+        }
+    }
+
+    fun setAsrEnabled(enabled: Boolean): Boolean {
+        if (enabled) {
+            if (!Settings.canDrawOverlays(context)) {
+                pendingAsrEnable = true
+                pendingAsrPermission = FloatingPermissionRequest.Overlay
+                showOverlayPermissionMessage()
+                requestOverlayPermission()
+                return false
+            }
+            if (floatingAsrNeedsAccessibilityWhenEnabled() && !isAccessibilityServiceEnabled(context)) {
+                pendingAsrEnable = true
+                pendingAsrPermission = FloatingPermissionRequest.Accessibility
+                showAccessibilityPermissionMessage()
+                requestAccessibilityPermission()
+                return false
+            }
+        }
+
+        pendingAsrEnable = false
+        pendingAsrPermission = null
+        prefs.floatingAsrEnabled = enabled
+        if (enabled) {
+            serviceManager.showAsrService()
+        } else {
+            serviceManager.hideAsrService()
+        }
+        refreshState()
+        return true
+    }
+
+    fun setVolumeKeyRecordingEnabled(enabled: Boolean) {
+        if (enabled && !isAccessibilityServiceEnabled(context)) {
+            pendingVolumeKeyEnable = true
+            showAccessibilityPermissionMessage()
+            requestAccessibilityPermission()
+            refreshState()
+            return
+        }
+        pendingVolumeKeyEnable = false
+        prefs.volumeKeyRecordingEnabled = enabled
+        refreshState()
+    }
+
+    fun setShakeRecordingEnabled(enabled: Boolean) {
+        if (enabled && !isAccessibilityServiceEnabled(context)) {
+            pendingShakeEnable = true
+            showAccessibilityPermissionMessage()
+            requestAccessibilityPermission()
+            refreshState()
+            return
+        }
+        pendingShakeEnable = false
+        prefs.shakeRecordingEnabled = enabled
+        AsrAccessibilityService.refreshShakeSensor()
+        refreshState()
+    }
+
+    fun syncAsrToggleAfterPermissions() {
+        if (pendingVolumeKeyEnable && isAccessibilityServiceEnabled(context)) {
+            setVolumeKeyRecordingEnabled(true)
+            return
+        }
+
+        if (pendingShakeEnable && isAccessibilityServiceEnabled(context)) {
+            setShakeRecordingEnabled(true)
+            return
+        }
+
+        if (pendingAsrEnable) {
+            val hasOverlay = Settings.canDrawOverlays(context)
+            val hasAccessibility = isAccessibilityServiceEnabled(context)
+            val needsAccessibility = floatingAsrNeedsAccessibilityWhenEnabled()
+            if (hasOverlay && (!needsAccessibility || hasAccessibility)) {
+                setAsrEnabled(true)
+                return
+            }
+            if (
+                hasOverlay &&
+                needsAccessibility &&
+                !hasAccessibility &&
+                pendingAsrPermission == FloatingPermissionRequest.Overlay
+            ) {
+                pendingAsrPermission = FloatingPermissionRequest.Accessibility
+                showAccessibilityPermissionMessage()
+                requestAccessibilityPermission()
+            }
+            return
+        }
+
+        scope.launch {
+            applyUiState(loadUiState())
+        }
+    }
+
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_RESUME -> syncAsrToggleAfterPermissions()
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+        }
+    }
+
+    fun applyExplainedSwitch(
+        current: Boolean,
+        target: Boolean,
+        titleRes: Int,
+        offDescRes: Int,
+        onDescRes: Int,
+        preferenceKey: String,
+        onConfirm: (Boolean) -> Unit
+    ) {
+        featureExplainerDialog = settingsFeatureExplainerDialogState(
+            context = context,
+            titleRes = titleRes,
+            offDescRes = offDescRes,
+            onDescRes = onDescRes,
+            currentState = current,
+            preferenceKey = preferenceKey,
+            onConfirm = {
+                onConfirm(target)
+                refreshState()
+            }
+        )
+    }
+
+    fun volumeKeyModeLabel(mode: String): String = context.getString(
+        when (mode) {
+            Prefs.VOLUME_KEY_MODE_DOWN_TOGGLE -> R.string.option_volume_key_down_toggle
+            Prefs.VOLUME_KEY_MODE_UP_START_DOWN_STOP -> R.string.option_volume_key_up_start_down_stop
+            Prefs.VOLUME_KEY_MODE_DOWN_START_UP_STOP -> R.string.option_volume_key_down_start_up_stop
+            else -> R.string.option_volume_key_up_toggle
+        }
+    )
+
+    fun recordingFeedbackLabel(mode: Prefs.RecordingFeedbackMode): String = context.getString(
+        when (mode) {
+            Prefs.RecordingFeedbackMode.OFF -> R.string.option_recording_feedback_off
+            Prefs.RecordingFeedbackMode.SOUND -> R.string.option_recording_feedback_sound
+            Prefs.RecordingFeedbackMode.VIBRATION -> R.string.option_recording_feedback_vibration
+            Prefs.RecordingFeedbackMode.SOUND_AND_VIBRATION -> R.string.option_recording_feedback_sound_and_vibration
+        }
+    )
+
+    fun shakeSensitivityLabel(id: String): String = context.getString(
+        when (Prefs.ShakeRecordingSensitivity.fromId(id)) {
+            Prefs.ShakeRecordingSensitivity.VERY_SENSITIVE ->
+                R.string.option_shake_sensitivity_very_sensitive
+            Prefs.ShakeRecordingSensitivity.SENSITIVE -> R.string.option_shake_sensitivity_sensitive
+            Prefs.ShakeRecordingSensitivity.DEFAULT -> R.string.option_shake_sensitivity_default
+            Prefs.ShakeRecordingSensitivity.CONSERVATIVE ->
+                R.string.option_shake_sensitivity_conservative
+            Prefs.ShakeRecordingSensitivity.VERY_CONSERVATIVE ->
+                R.string.option_shake_sensitivity_very_conservative
+        }
+    )
+
+    FloatingScaffold(uiMode = uiMode, onBack = onBack) { innerPadding, scrollModifier ->
+        SettingsFeatureExplainerDialog(
+            state = featureExplainerDialog,
+            uiMode = uiMode,
+            onDismiss = { featureExplainerDialog = null }
+        )
+        SettingsMessageDialog(
+            state = messageDialog,
+            uiMode = uiMode,
+            onDismiss = { messageDialog = null }
+        )
+        SettingsLazyColumn(
+            uiMode = uiMode,
+            modifier = Modifier.fillMaxSize(),
+            miuixScrollModifier = scrollModifier,
+            contentPadding = SettingsLayoutMetrics.pageContentPadding(innerPadding),
+            verticalArrangement = Arrangement.spacedBy(SettingsLayoutMetrics.SectionSpacing)
+        ) {
+            item("shared_recording") {
+                FloatingSection(uiMode = uiMode, titleRes = R.string.section_floating_recording_shared) {
+                    FloatingExplainedSwitch(
+                        id = "floating_recording_stop_on_ime_hidden",
+                        titleRes = R.string.label_floating_recording_stop_on_ime_hidden,
+                        checked = uiState.floatingRecordingStopOnImeHidden,
+                        onToggle = { target ->
+                            applyExplainedSwitch(
+                                current = uiState.floatingRecordingStopOnImeHidden,
+                                target = target,
+                                titleRes = R.string.label_floating_recording_stop_on_ime_hidden,
+                                offDescRes = R.string.feature_floating_recording_stop_on_ime_hidden_off_desc,
+                                onDescRes = R.string.feature_floating_recording_stop_on_ime_hidden_on_desc,
+                                preferenceKey = "floating_recording_stop_on_ime_hidden_explained"
+                            ) { prefs.floatingRecordingStopOnImeHidden = it }
+                        },
+                        index = 0,
+                        count = 4
+                    )
+                    FloatingExplainedSwitch(
+                        id = "floating_recording_status_toast",
+                        titleRes = R.string.label_floating_recording_status_toast,
+                        checked = uiState.floatingRecordingStatusToastEnabled,
+                        onToggle = { target ->
+                            applyExplainedSwitch(
+                                current = uiState.floatingRecordingStatusToastEnabled,
+                                target = target,
+                                titleRes = R.string.label_floating_recording_status_toast,
+                                offDescRes = R.string.feature_floating_recording_status_toast_off_desc,
+                                onDescRes = R.string.feature_floating_recording_status_toast_on_desc,
+                                preferenceKey = "floating_recording_status_toast_explained"
+                            ) { prefs.floatingRecordingStatusToastEnabled = it }
+                        },
+                        index = 1,
+                        count = 4
+                    )
+                    FloatingExplainedSwitch(
+                        id = "floating_recording_screen_anim",
+                        titleRes = R.string.label_floating_recording_screen_anim,
+                        checked = uiState.recordingScreenAnimEnabled,
+                        onToggle = { target ->
+                            applyExplainedSwitch(
+                                current = uiState.recordingScreenAnimEnabled,
+                                target = target,
+                                titleRes = R.string.label_floating_recording_screen_anim,
+                                offDescRes = R.string.feature_floating_recording_screen_anim_off_desc,
+                                onDescRes = R.string.feature_floating_recording_screen_anim_on_desc,
+                                preferenceKey = "floating_recording_screen_anim_explained"
+                            ) { enabled ->
+                                if (enabled && !Settings.canDrawOverlays(context)) {
+                                    showFloatingMessage(R.string.toast_need_recording_overlay_perm)
+                                    requestOverlayPermission()
+                                } else {
+                                    prefs.floatingRecordingScreenAnimEnabled = enabled
+                                    serviceManager.refreshAsrService(uiState.asrEnabled)
+                                }
+                            }
+                        },
+                        index = 2,
+                        count = 4
+                    )
+                    SettingsPreference(
+                        entry = SettingsEntry.Dropdown(
+                            id = "floating_recording_feedback",
+                            titleRes = R.string.label_floating_recording_feedback,
+                            options = Prefs.RecordingFeedbackMode.entries.map {
+                                DropdownOption(it.id, recordingFeedbackLabel(it))
+                            },
+                            selectedOptionId = uiState.floatingRecordingFeedbackMode.id,
+                            onSelectedOptionChange = { id ->
+                                prefs.floatingRecordingFeedbackMode = Prefs.RecordingFeedbackMode.fromId(id)
+                                refreshState()
+                            }
+                        ),
+                        index = 3,
+                        count = 4
+                    )
+                }
+            }
+
+            item("basic") {
+                FloatingSection(uiMode = uiMode, titleRes = R.string.section_floating_basic) {
+                    val basicItemCount = if (uiState.asrEnabled) 6 else 1
+                    FloatingExplainedSwitch(
+                        id = "floating_asr",
+                        titleRes = R.string.label_floating_asr,
+                        checked = uiState.asrEnabled,
+                        onToggle = { target ->
+                            applyExplainedSwitch(
+                                current = uiState.asrEnabled,
+                                target = target,
+                                titleRes = R.string.label_floating_asr,
+                                offDescRes = R.string.feature_floating_asr_off_desc,
+                                onDescRes = R.string.feature_floating_asr_on_desc,
+                                preferenceKey = "floating_asr_explained"
+                            ) { setAsrEnabled(it) }
+                        },
+                        index = 0,
+                        count = basicItemCount
+                    )
+                    if (uiState.asrEnabled) {
+                        FloatingExplainedSwitch(
+                            id = "floating_only_when_ime_visible",
+                            titleRes = R.string.label_floating_only_when_ime_visible,
+                            checked = uiState.onlyWhenImeVisible,
+                            onToggle = { target ->
+                                applyExplainedSwitch(
+                                    current = uiState.onlyWhenImeVisible,
+                                    target = target,
+                                    titleRes = R.string.label_floating_only_when_ime_visible,
+                                    offDescRes = R.string.feature_floating_only_when_ime_visible_off_desc,
+                                    onDescRes = R.string.feature_floating_only_when_ime_visible_on_desc,
+                                    preferenceKey = "floating_only_when_ime_visible_explained"
+                                ) { enabled ->
+                                    if (enabled && !isAccessibilityServiceEnabled(context)) {
+                                        showAccessibilityPermissionMessage()
+                                        requestAccessibilityPermission()
+                                    } else {
+                                        prefs.floatingSwitcherOnlyWhenImeVisible = enabled
+                                        serviceManager.refreshAsrService(uiState.asrEnabled)
+                                    }
+                                }
+                            },
+                            index = 1,
+                            count = basicItemCount
+                        )
+                        FloatingExplainedSwitch(
+                            id = "floating_hold_to_record",
+                            titleRes = R.string.label_floating_hold_to_record,
+                            checked = uiState.holdToRecordEnabled,
+                            onToggle = { target ->
+                                applyExplainedSwitch(
+                                    current = uiState.holdToRecordEnabled,
+                                    target = target,
+                                    titleRes = R.string.label_floating_hold_to_record,
+                                    offDescRes = R.string.feature_floating_hold_to_record_off_desc,
+                                    onDescRes = R.string.feature_floating_hold_to_record_on_desc,
+                                    preferenceKey = "floating_hold_to_record_explained"
+                                ) { prefs.floatingBallHoldToRecordEnabled = it }
+                            },
+                            index = 2,
+                            count = basicItemCount
+                        )
+                        FloatingExplainedSwitch(
+                            id = "floating_direct_drag",
+                            titleRes = R.string.label_floating_direct_drag,
+                            checked = uiState.directDragEnabled,
+                            onToggle = { target ->
+                                applyExplainedSwitch(
+                                    current = uiState.directDragEnabled,
+                                    target = target,
+                                    titleRes = R.string.label_floating_direct_drag,
+                                    offDescRes = R.string.feature_floating_direct_drag_off_desc,
+                                    onDescRes = R.string.feature_floating_direct_drag_on_desc,
+                                    preferenceKey = "floating_direct_drag_explained"
+                                ) { prefs.floatingBallDirectDragEnabled = it }
+                            },
+                            index = 3,
+                            count = basicItemCount
+                        )
+                        FloatingSliderPreference(
+                            titleRes = R.string.label_floating_alpha,
+                            valueLabel = { "${it.roundFloatingToStep(5).toInt()}%" },
+                            value = uiState.alphaPercent,
+                            valueRange = 30f..100f,
+                            step = 5,
+                            uiMode = uiMode,
+                            index = 4,
+                            count = basicItemCount,
+                            onValueChange = { value ->
+                                uiState = uiState.copy(alphaPercent = value.roundFloatingToStep(5))
+                            },
+                            onValueChangeFinished = { value ->
+                                val rounded = value.roundFloatingToStep(5)
+                                prefs.floatingSwitcherAlpha = (rounded / 100f).coerceIn(0.2f, 1.0f)
+                                serviceManager.refreshAsrService(uiState.asrEnabled)
+                                refreshState()
+                            }
+                        )
+                        FloatingSliderPreference(
+                            titleRes = R.string.label_floating_size,
+                            valueLabel = { "${it.roundFloatingToStep(4).toInt().coerceIn(28, 96)} dp" },
+                            value = uiState.sizeDp.toFloat(),
+                            valueRange = 28f..96f,
+                            step = 4,
+                            uiMode = uiMode,
+                            index = 5,
+                            count = basicItemCount,
+                            onValueChange = { value ->
+                                uiState = uiState.copy(sizeDp = value.roundFloatingToStep(4).toInt().coerceIn(28, 96))
+                            },
+                            onValueChangeFinished = { value ->
+                                val next = value.roundFloatingToStep(4).toInt().coerceIn(28, 96)
+                                prefs.floatingBallSizeDp = next
+                                if (uiState.asrEnabled) {
+                                    serviceManager.showAsrService()
+                                }
+                                refreshState()
+                            }
+                        )
+                        FloatingResetButton(
+                            uiMode = uiMode,
+                            onClick = {
+                                val messageRes = if (resetFloatingPosition(context, prefs, serviceManager)) {
+                                    R.string.toast_floating_position_reset
+                                } else {
+                                    R.string.toast_debug_failed
+                                }
+                                showFloatingMessage(messageRes)
+                            }
+                        )
+                    }
+                }
+            }
+
+            item("volume_key") {
+                FloatingSection(uiMode = uiMode, titleRes = R.string.section_volume_key_recording) {
+                    val volumeItemCount = if (uiState.volumeKeyRecordingEnabled) 2 else 1
+                    FloatingExplainedSwitch(
+                        id = "volume_key_recording",
+                        titleRes = R.string.label_volume_key_recording,
+                        checked = uiState.volumeKeyRecordingEnabled,
+                        onToggle = { target ->
+                            applyExplainedSwitch(
+                                current = uiState.volumeKeyRecordingEnabled,
+                                target = target,
+                                titleRes = R.string.label_volume_key_recording,
+                                offDescRes = R.string.feature_volume_key_recording_off_desc,
+                                onDescRes = R.string.feature_volume_key_recording_on_desc,
+                                preferenceKey = "volume_key_recording_explained"
+                            ) { setVolumeKeyRecordingEnabled(it) }
+                        },
+                        index = 0,
+                        count = volumeItemCount
+                    )
+                    if (uiState.volumeKeyRecordingEnabled) {
+                        SettingsPreference(
+                            entry = SettingsEntry.Dropdown(
+                                id = "volume_key_recording_mode",
+                                titleRes = R.string.label_volume_key_recording_mode,
+                                options = listOf(
+                                    Prefs.VOLUME_KEY_MODE_UP_TOGGLE,
+                                    Prefs.VOLUME_KEY_MODE_DOWN_TOGGLE,
+                                    Prefs.VOLUME_KEY_MODE_UP_START_DOWN_STOP,
+                                    Prefs.VOLUME_KEY_MODE_DOWN_START_UP_STOP
+                                ).map { DropdownOption(it, volumeKeyModeLabel(it)) },
+                                selectedOptionId = uiState.volumeKeyRecordingMode,
+                                onSelectedOptionChange = { id ->
+                                    prefs.volumeKeyRecordingMode = id
+                                    refreshState()
+                                }
+                            ),
+                            index = 1,
+                            count = volumeItemCount
+                        )
+                    }
+                }
+            }
+
+            item("shake_recording") {
+                FloatingSection(uiMode = uiMode, titleRes = R.string.section_shake_recording) {
+                    val shakeItemCount = if (uiState.shakeRecordingEnabled) 2 else 1
+                    FloatingExplainedSwitch(
+                        id = "shake_recording",
+                        titleRes = R.string.label_shake_recording,
+                        checked = uiState.shakeRecordingEnabled,
+                        onToggle = { target ->
+                            applyExplainedSwitch(
+                                current = uiState.shakeRecordingEnabled,
+                                target = target,
+                                titleRes = R.string.label_shake_recording,
+                                offDescRes = R.string.feature_shake_recording_off_desc,
+                                onDescRes = R.string.feature_shake_recording_on_desc,
+                                preferenceKey = "shake_recording_explained"
+                            ) { setShakeRecordingEnabled(it) }
+                        },
+                        index = 0,
+                        count = shakeItemCount
+                    )
+                    if (uiState.shakeRecordingEnabled) {
+                        SettingsPreference(
+                            entry = SettingsEntry.Dropdown(
+                                id = "shake_recording_sensitivity",
+                                titleRes = R.string.label_shake_recording_sensitivity,
+                                options = Prefs.ShakeRecordingSensitivity.entries.map {
+                                    DropdownOption(it.id, shakeSensitivityLabel(it.id))
+                                },
+                                selectedOptionId = uiState.shakeRecordingSensitivity,
+                                onSelectedOptionChange = { id ->
+                                    prefs.shakeRecordingSensitivity = id
+                                    refreshState()
+                                }
+                            ),
+                            index = 1,
+                            count = shakeItemCount
+                        )
+                    }
+                }
+            }
+
+            item("compat") {
+                FloatingSection(uiMode = uiMode, titleRes = R.string.section_floating_compat) {
+                    FloatingExplainedSwitch(
+                        id = "floating_ime_bridge",
+                        titleRes = R.string.label_floating_ime_bridge,
+                        checked = uiState.imeBridgeEnabled,
+                        onToggle = { target ->
+                            applyExplainedSwitch(
+                                current = uiState.imeBridgeEnabled,
+                                target = target,
+                                titleRes = R.string.label_floating_ime_bridge,
+                                offDescRes = R.string.feature_floating_ime_bridge_off_desc,
+                                onDescRes = R.string.feature_floating_ime_bridge_on_desc,
+                                preferenceKey = "floating_ime_bridge_explained"
+                            ) {
+                                prefs.floatingImeBridgeEnabled = it
+                                if (shouldQueryImeBridgeStatus(it)) {
+                                    refreshImeBridgeStatus()
+                                } else {
+                                    imeBridgeStatusText =
+                                        context.getString(R.string.status_floating_ime_bridge_disabled)
+                                }
+                            }
+                        },
+                        index = 0,
+                        count = if (uiState.imeBridgeEnabled) 2 else 1
+                    )
+                    if (uiState.imeBridgeEnabled) {
+                        FloatingValuePreference(
+                            titleRes = R.string.label_floating_ime_bridge_status,
+                            value = if (imeBridgeStatusText.isEmpty()) {
+                                stringResource(R.string.status_floating_ime_bridge_unknown)
+                            } else {
+                                imeBridgeStatusText
+                            },
+                            uiMode = uiMode,
+                            index = 1,
+                            count = 2,
+                            onClick = {
+                                refreshImeBridgeStatus()
+                            }
+                        )
+                    }
+                    FloatingSubsectionGap(compact = !uiState.imeBridgeEnabled)
+                    AsrBodyText(
+                        text = stringResource(R.string.floating_privacy_input_description),
+                        uiMode = uiMode
+                    )
+                }
+            }
+        }
+    }
+}

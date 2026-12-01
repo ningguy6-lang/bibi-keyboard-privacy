@@ -1,0 +1,70 @@
+<!-- Modified for the independent BiBi Keyboard Privacy edition. -->
+<resources>
+    <!-- Backup settings related strings -->
+
+    <!-- Backup settings -->
+    <string name="title_backup_settings">Backup and restore</string>
+    <string name="btn_open_backup_settings">Backup and restore</string>
+    <string name="section_file_backup">Local encrypted files</string>
+    <string name="btn_export_to_file">Export encrypted appearance</string>
+    <string name="btn_import_from_file">Restore encrypted appearance</string>
+
+    <string name="toast_export_success">Exported: %1$s</string>
+    <string name="toast_export_failed">Export failed</string>
+    <string name="toast_import_success">Imported successfully and applied</string>
+    <string name="toast_import_failed">Import failed or incorrect format</string>
+
+    <string name="tip_backup_appearance_only">Only the settings theme, interface style, and app icon are included.</string>
+    <string name="section_webdav_sync">WebDAV device backup</string>
+    <string name="hint_webdav_url">HTTPS WebDAV URL</string>
+    <string name="hint_webdav_username">Username (optional)</string>
+    <string name="hint_webdav_password">WebDAV login password (if required)</string>
+    <string name="btn_webdav_upload">Upload</string>
+    <string name="btn_webdav_download">Restore</string>
+    <string name="toast_webdav_upload_success">Uploaded to WebDAV</string>
+    <string name="webdav_manual_backup_description">The backup includes settings, model profiles, prompts, saved dictation and audio, clipboard text history, manual diagnostic logs, and installed speech and translation models. It is encrypted on your device. Use the same file password to restore it.</string>
+    <string name="webdav_invalid_https_url">Enter an HTTPS WebDAV address.</string>
+    <string name="webdav_operation_failed">Could not complete the WebDAV transfer. Check the connection, server permissions and free space.</string>
+    <string name="webdav_creating_device_backup">Encrypting and uploading your backup…</string>
+    <string name="webdav_restoring_device_backup">Downloading, verifying and restoring your backup…</string>
+    <string name="webdav_clipboard_title">WebDAV Clipboard</string>
+    <string name="webdav_clipboard_description">Confirm an upload to send the current clipboard text encrypted to the WebDAV address above. You can preview a download before copying it.</string>
+    <string name="webdav_clipboard_upload">Upload Clipboard Text</string>
+    <string name="webdav_clipboard_download">Retrieve Clipboard Text</string>
+    <string name="webdav_clipboard_destination">Encrypt the current clipboard text and upload it to %1$s?</string>
+    <string name="webdav_clipboard_no_text">The clipboard has no shareable plain text.</string>
+    <string name="webdav_clipboard_uploaded">Clipboard text uploaded to WebDAV.</string>
+    <string name="webdav_clipboard_empty_remote">No clipboard text found on WebDAV.</string>
+    <string name="webdav_clipboard_copy">Copy to Clipboard</string>
+    <string name="webdav_encryption_password">File encryption password</string>
+    <string name="webdav_repeat_password">Confirm encryption password (for uploads)</string>
+    <string name="webdav_password_required">Enter a file encryption password before uploading.</string>
+    <string name="webdav_password_mismatch">The encryption passwords do not match. Enter the same password twice to upload.</string>
+    <string name="webdav_unreadable_file">Could not read this file. Check the encryption password and the integrity of the file.</string>
+    <string name="webdav_restore_password">Enter the file encryption password to restore it.</string>
+    <string name="webdav_device_missing">No full backup was found in this WebDAV folder.</string>
+    <string name="webdav_include_api_keys">Include provider API keys</string>
+    <string name="webdav_device_upload">Upload full backup</string>
+    <string name="webdav_device_restore">Restore full backup</string>
+    <string name="webdav_upload_confirmation">Upload your full backup, including saved history and offline models, to %1$s? %2$s</string>
+    <string name="webdav_keys_included">Provider keys are included.</string>
+    <string name="webdav_keys_omitted">Provider keys in settings are excluded. Prompts and saved history are backed up as written.</string>
+    <string name="webdav_restore_confirmation">Replace local settings, history, audio and offline models with this backup? Included credentials will be sealed on this device. If keys were omitted, existing keys are retained only for matching services and profiles.</string>
+    <string name="webdav_device_restored">Device backup restored. Reopen the keyboard to use the restored settings.</string>
+
+    <string name="file_save_device">Export encrypted full backup</string>
+    <string name="file_restore_device">Restore full backup from file</string>
+    <string name="file_backup_description">A full backup includes settings, model profiles, prompts, saved history, recordings and offline models. Use the same file password to restore a local or WebDAV backup. You can also export just the theme, interface style and app icon.</string>
+    <string name="file_save_layout">Export encrypted layout</string>
+    <string name="file_restore_layout">Open encrypted layout</string>
+    <string name="file_edit_layout_json">Edit layout JSON</string>
+    <string name="file_layout_loaded">Layout loaded. Tap Save to apply it.</string>
+    <string name="file_save_diagnostics">Export encrypted diagnostic log</string>
+    <string name="file_share_diagnostics">Share encrypted diagnostic log</string>
+    <string name="file_view_diagnostics">View encrypted diagnostic log</string>
+    <string name="file_repeat_password">Confirm file password</string>
+    <string name="file_password_mismatch">The passwords do not match.</string>
+    <string name="file_unreadable">Check the password and that this is a complete file of the selected type.</string>
+    <string name="file_processing">Processing encrypted file…</string>
+    <string name="file_saved">Encrypted file saved.</string>
+</resources>

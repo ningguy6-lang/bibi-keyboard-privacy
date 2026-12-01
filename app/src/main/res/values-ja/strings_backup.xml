@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modified for the independent BiBi Keyboard Privacy edition. -->
+<resources>
+    <!-- バックアップ設定関連文字列 - Backup settings related strings -->
+
+    <!-- Backup settings -->
+    <string name="title_backup_settings">バックアップと復元</string>
+    <string name="btn_open_backup_settings">バックアップと復元</string>
+    <string name="section_file_backup">端末の暗号化ファイル</string>
+    <string name="btn_export_to_file">外観設定を暗号化して保存</string>
+    <string name="btn_import_from_file">暗号化した外観設定を復元</string>
+
+    <string name="toast_export_success">エクスポート：%1$s</string>
+    <string name="toast_export_failed">エクスポート失敗</string>
+    <string name="toast_import_success">正常にインポートして適用しました</string>
+    <string name="toast_import_failed">インポート失敗または形式が正しくありません</string>
+
+    <string name="tip_backup_appearance_only">設定テーマ、画面のスタイル、アプリアイコンのみが対象です。</string>
+    <string name="section_webdav_sync">WebDAV 端末バックアップ</string>
+    <string name="hint_webdav_url">HTTPS WebDAV URL</string>
+    <string name="hint_webdav_username">ユーザー名（オプション）</string>
+    <string name="hint_webdav_password">WebDAV ログインパスワード（必要な場合）</string>
+    <string name="btn_webdav_upload">アップロード</string>
+    <string name="btn_webdav_download">復元</string>
+    <string name="toast_webdav_upload_success">WebDAVにアップロードしました</string>
+    <string name="webdav_manual_backup_description">設定、モデル構成、プロンプト、保存済みの認識履歴と録音、クリップボードのテキスト履歴、手動の診断ログ、インストール済みの音声・翻訳モデルを移行できます。アップロード前に端末で暗号化します。復元には同じファイルパスワードを使用してください。</string>
+    <string name="webdav_invalid_https_url">HTTPS の WebDAV URL を入力してください。</string>
+    <string name="webdav_operation_failed">WebDAV の操作を完了できませんでした。接続、サーバーの権限、ストレージの空き容量をご確認ください。</string>
+    <string name="webdav_creating_device_backup">バックアップを暗号化してアップロードしています…</string>
+    <string name="webdav_restoring_device_backup">バックアップをダウンロードし、検証・復元しています…</string>
+    <string name="webdav_clipboard_title">WebDAV クリップボード</string>
+    <string name="webdav_clipboard_description">アップロードを確認すると、現在のクリップボードのテキストを暗号化して上記の WebDAV に送信します。受信したテキストはコピーする前に確認できます。</string>
+    <string name="webdav_clipboard_upload">クリップボードのテキストを送信</string>
+    <string name="webdav_clipboard_download">クリップボードのテキストを取得</string>
+    <string name="webdav_clipboard_destination">現在のクリップボードのテキストを暗号化して %1$s にアップロードしますか？</string>
+    <string name="webdav_clipboard_no_text">送信できるプレーンテキストがありません。</string>
+    <string name="webdav_clipboard_uploaded">クリップボードのテキストを送信しました。</string>
+    <string name="webdav_clipboard_empty_remote">WebDAV にクリップボードのテキストがありません。</string>
+    <string name="webdav_clipboard_copy">クリップボードにコピー</string>
+    <string name="webdav_encryption_password">ファイルの暗号化パスワード</string>
+    <string name="webdav_repeat_password">暗号化パスワードの確認（アップロード時）</string>
+    <string name="webdav_password_required">アップロードするにはファイルの暗号化パスワードを設定してください。</string>
+    <string name="webdav_password_mismatch">暗号化パスワードが一致しません。もう一度入力してください。</string>
+    <string name="webdav_unreadable_file">読み込めませんでした。暗号化パスワードとファイルが破損していないかを確認してください。</string>
+    <string name="webdav_restore_password">バックアップ時に設定したファイルパスワードを入力してください。</string>
+    <string name="webdav_device_missing">この WebDAV フォルダに完全なバックアップが見つかりません。</string>
+    <string name="webdav_include_api_keys">サービスの API キーを含める</string>
+    <string name="webdav_device_upload">完全バックアップを送信</string>
+    <string name="webdav_device_restore">完全バックアップを復元</string>
+    <string name="webdav_upload_confirmation">保存済みの履歴とオフラインモデルを含むバックアップを %1$s に送信しますか？ %2$s</string>
+    <string name="webdav_keys_included">サービスのキーを含みます。</string>
+    <string name="webdav_keys_omitted">設定内のサービスキーを除外します。プロンプトと保存済みの履歴はそのままバックアップします。</string>
+    <string name="webdav_restore_confirmation">この端末の設定、履歴、録音、オフラインモデルを置き換えますか？含まれるキーは端末のキーストアで保護されます。キーを含まない場合、元のサービスと構成が一致する端末のキーのみ保持します。</string>
+    <string name="webdav_device_restored">バックアップを復元しました。キーボードを開き直してください。</string>
+
+    <string name="file_save_device">完全バックアップを暗号化して保存</string>
+    <string name="file_restore_device">ファイルから完全バックアップを復元</string>
+    <string name="file_backup_description">完全バックアップには設定、モデル構成、プロンプト、保存した履歴と録音、オフラインモデルが含まれます。端末と WebDAV のどちらのバックアップも元のパスワードで復元できます。テーマ、画面スタイル、アイコンだけの保存も可能です。</string>
+    <string name="file_save_layout">配列を暗号化して保存</string>
+    <string name="file_restore_layout">暗号化した配列を読み込む</string>
+    <string name="file_edit_layout_json">配列の JSON を編集</string>
+    <string name="file_layout_loaded">配列を読み込みました。「保存」で適用します。</string>
+    <string name="file_save_diagnostics">診断ログを暗号化して保存</string>
+    <string name="file_share_diagnostics">暗号化した診断ログを共有</string>
+    <string name="file_view_diagnostics">暗号化した診断ログを表示</string>
+    <string name="file_repeat_password">ファイルのパスワードを確認</string>
+    <string name="file_password_mismatch">パスワードが一致しません。</string>
+    <string name="file_unreadable">パスワード、ファイルの種類、ファイルの破損の有無を確認してください。</string>
+    <string name="file_processing">暗号化ファイルを処理中…</string>
+    <string name="file_saved">暗号化ファイルを保存しました。</string>
+</resources>

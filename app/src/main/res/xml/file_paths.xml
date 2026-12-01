@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modified for the independent BiBi Keyboard Privacy edition. -->
+<paths>
+    <cache-path name="diagnostics" path="diagnostic-exports/" />
+    <cache-path name="usage_stats" path="usage-stats-exports/" />
+</paths>

@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modified for the independent BiBi Keyboard Privacy edition. -->
+<manifest xmlns:tools="http://schemas.android.com/tools"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <permission
+        android:name="com.brycewg.asrkb.permission.IME_BRIDGE"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="com.brycewg.asrkb.permission.IME_BRIDGE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- 经典蓝牙权限（仅在 Android 12 以下有效） -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <!-- Android 12+ 运行时蓝牙连接权限（用于更稳定地选择通信设备）；缺失时功能会自动回退 -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" tools:ignore="MissingPermission" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- Android 14+ 针对数据同步/下载类型前台服务权限（兼容不存在时忽略） -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" tools:ignore="NewApi" />
+    <!-- Android 14+ 针对悬浮球录音的麦克风前台服务权限（兼容不存在时忽略） -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" tools:ignore="NewApi" />
+    <!-- Android 14+ 针对用户主动开启的悬浮球后台常驻服务用途（兼容不存在时忽略） -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" tools:ignore="NewApi" />
+    <!-- 申请电池优化白名单 -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- 悬浮球需要的系统悬浮窗权限（运行时在设置中授予） -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- 通知权限,用于显示悬浮球语音识别状态 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- 开机自启 -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Foxlet is entered only on Android 9+ ARM64; the host retains Android 8 support. -->
+    <uses-sdk tools:overrideLibrary="io.github.yinvoker.foxlet" />
+
+    <application
+        android:name=".App"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:enableOnBackInvokedCallback="true"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:localeConfig="@xml/locale_config"
+        android:theme="@style/Theme.ASRKeyboard"
+        android:usesCleartextTraffic="false"
+        tools:targetApi="tiramisu">
+
+        <activity
+            android:name=".ui.SettingsHostActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 默认 alias 保留旧组件名以兼容图标包；设置宿主始终启用。见 AppIconColor。 -->
+        <activity-alias
+            android:name=".ui.SettingsActivity"
+            android:targetActivity=".ui.SettingsHostActivity"
+            android:icon="@mipmap/ic_launcher"
+            android:roundIcon="@mipmap/ic_launcher_round"
+            android:label="@string/app_name"
+            android:exported="true">
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".ui.icon.IconBlue"
+            android:targetActivity=".ui.SettingsHostActivity"
+            android:icon="@mipmap/ic_launcher_bg_blue"
+            android:roundIcon="@mipmap/ic_launcher_bg_blue"
+            android:label="@string/app_name"
+            android:enabled="false"
+            android:exported="true">
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".ui.icon.IconGreen"
+            android:targetActivity=".ui.SettingsHostActivity"
+            android:icon="@mipmap/ic_launcher_bg_green"
+            android:roundIcon="@mipmap/ic_launcher_bg_green"
+            android:label="@string/app_name"
+            android:enabled="false"
+            android:exported="true">
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".ui.icon.IconOrange"
+            android:targetActivity=".ui.SettingsHostActivity"
+            android:icon="@mipmap/ic_launcher_bg_orange"
+            android:roundIcon="@mipmap/ic_launcher_bg_orange"
+            android:label="@string/app_name"
+            android:enabled="false"
+            android:exported="true">
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".ui.icon.IconRed"
+            android:targetActivity=".ui.SettingsHostActivity"
+            android:icon="@mipmap/ic_launcher_bg_red"
+            android:roundIcon="@mipmap/ic_launcher_bg_red"
+            android:label="@string/app_name"
+            android:enabled="false"
+            android:exported="true">
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".ui.icon.IconPurple"
+            android:targetActivity=".ui.SettingsHostActivity"
+            android:icon="@mipmap/ic_launcher_bg_purple"
+            android:roundIcon="@mipmap/ic_launcher_bg_purple"
+            android:label="@string/app_name"
+            android:enabled="false"
+            android:exported="true">
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".ui.icon.IconSlate"
+            android:targetActivity=".ui.SettingsHostActivity"
+            android:icon="@mipmap/ic_launcher_bg_slate"
+            android:roundIcon="@mipmap/ic_launcher_bg_slate"
+            android:label="@string/app_name"
+            android:enabled="false"
+            android:exported="true">
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".ui.icon.IconWhite"
+            android:targetActivity=".ui.SettingsHostActivity"
+            android:icon="@mipmap/ic_launcher_bg_white"
+            android:roundIcon="@mipmap/ic_launcher_bg_white"
+            android:label="@string/app_name"
+            android:enabled="false"
+            android:exported="true">
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".ui.icon.IconBlack"
+            android:targetActivity=".ui.SettingsHostActivity"
+            android:icon="@mipmap/ic_launcher_bg_black"
+            android:roundIcon="@mipmap/ic_launcher_bg_black"
+            android:label="@string/app_name"
+            android:enabled="false"
+            android:exported="true">
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity
+            android:name=".ui.setup.OnboardingGuideActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 外部兼容跳转页 -->
+        <activity
+            android:name=".ui.settings.asr.AsrRecognitionSettingsActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.settings.asr.LargePromptEditorActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <service
+            android:name=".ui.ime.ImePickerTileService"
+            android:exported="true"
+            android:icon="@drawable/keyboard"
+            android:label="@string/qs_tile_ime_picker"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".ime.AsrKeyboardService"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_INPUT_METHOD"
+            android:theme="@style/Theme.ASRKeyboard.Ime"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.view.InputMethod" />
+            </intent-filter>
+            <meta-data
+                android:name="android.view.im"
+                android:resource="@xml/method" />
+        </service>
+
+
+        <!-- 悬浮球语音识别服务 -->
+        <service
+            android:name=".ui.floating.FloatingAsrService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
+        <receiver
+            android:name=".ui.floating.FloatingImeBridgeHintReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.brycewg.asrkb.imebridge.action.IME_WINDOW_VISIBILITY_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".imebridge.ImeBridgePcmSessionService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.brycewg.asrkb.imebridge.action.BIND_PCM_SESSION_SERVICE" />
+            </intent-filter>
+        </service>
+
+        <!-- 悬浮球前台保活服务 -->
+        <service
+            android:name=".ui.floating.FloatingKeepAliveService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="user_enabled_floating_keyboard_keep_alive" />
+        </service>
+
+        <!-- 模型下载/解压前台服务（支持并发任务） -->
+        <service
+            android:name=".translation.TranslationDownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+        <service
+            android:name=".ui.settings.asr.ModelDownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- 无障碍服务,用于文本插入 -->
+        <service
+            android:name=".ui.AsrAccessibilityService"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <!-- 开机恢复用户开启的前台悬浮功能 -->
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- FileProvider: 分享调试日志（缓存目录） -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <service
+            android:name=".api.ExternalSpeechService"
+            android:permission="com.brycewg.asrkb.permission.IME_BRIDGE"
+            android:exported="true" />
+
+        <service
+            android:name=".api.FxliangFcitxVoiceInputProviderService"
+            android:permission="com.brycewg.asrkb.permission.IME_BRIDGE"
+            android:label="@string/fxliang_fcitx_voice_input_provider_label"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="${applicationId}.plugin.VOICE_INPUT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="org.fcitx.fcitx5.android.plugin.VOICE_INPUT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="org.fcitx.fcitx5.android.debug.plugin.VOICE_INPUT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.fxliang.foxy.plugin.VOICE_INPUT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.fxliang.foxy.debug.plugin.VOICE_INPUT" />
+            </intent-filter>
+        </service>
+
+        <!-- Android 标准语音识别服务 (RecognitionService) -->
+        <service
+            android:name=".api.AsrRecognitionService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.speech.RecognitionService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data
+                android:name="android.speech"
+                android:resource="@xml/recognition_service" />
+        </service>
+
+    </application>
+
+
+    <queries>
+        <intent>
+            <action android:name="android.view.InputMethod" />
+        </intent>
+    </queries>
+    
+</manifest>

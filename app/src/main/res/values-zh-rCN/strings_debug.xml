@@ -1,0 +1,18 @@
+<!-- Modified for the independent BiBi Keyboard Privacy edition. -->
+<resources>
+    <!-- 调试日志相关字符串 - Debug logging related strings -->
+
+    <!-- Debug logging -->
+    <string name="about_debug_title">诊断日志</string>
+    <string name="about_debug_desc">诊断默认关闭。手动开始后，排查用的事件会记录在本机。API 调用摘要仅保存在内存中，应用进程退出后清除。</string>
+    <string name="about_debug_last_exit_prefix">最近一次异常退出：%1$s</string>
+    <string name="btn_debug_start_recording">开启本地诊断日志</string>
+    <string name="btn_debug_stop_recording">停止本地诊断日志</string>
+    <string name="btn_debug_export">导出诊断日志</string>
+    <string name="toast_debug_recording_started">已开启本地诊断日志</string>
+    <string name="toast_debug_recording_stopped">已停止本地诊断日志</string>
+    <string name="toast_debug_no_log">暂无可导出的日志</string>
+    <string name="toast_debug_stop_before_export">请先停止录制后再导出</string>
+    <string name="toast_debug_failed">操作失败，请重试</string>
+    <string name="toast_debug_export_failed">导出失败</string>
+</resources>

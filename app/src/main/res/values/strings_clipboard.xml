@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modified for the independent BiBi Keyboard Privacy edition. -->
+<resources>
+    <string name="ext_btn_clipboard">Clipboard</string>
+    <string name="cd_clipboard_back">Back</string>
+    <string name="cd_clipboard_delete">Delete</string>
+    <string name="clip_count_format">%1$d items</string>
+    <string name="clip_delete_before_1h">Before 1 hour</string>
+    <string name="clip_delete_before_24h">Before 24 hours</string>
+    <string name="clip_delete_before_7d">Before 7 days</string>
+    <string name="clip_delete_all_non_pinned">All non‑pinned</string>
+    <string name="clip_pinned">Pinned</string>
+    <string name="clip_unpinned">Unpinned</string>
+    <string name="clip_deleted">Deleted</string>
+    <string name="clip_cannot_delete_pinned">Pinned. Swipe right to unpin</string>
+    <string name="clip_swipe_delete">Delete</string>
+    <string name="clip_swipe_pin">Pin</string>
+    <string name="clip_swipe_unpin">Unpin</string>
+</resources>

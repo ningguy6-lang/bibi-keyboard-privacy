@@ -1,0 +1,18 @@
+<!-- Modified for the independent BiBi Keyboard Privacy edition. -->
+<resources>
+    <!-- 調試日誌相關字串 - Debug logging related strings -->
+
+    <!-- Debug logging -->
+    <string name="about_debug_title">診斷日誌</string>
+    <string name="about_debug_desc">診斷預設關閉。手動開始後，疑難排解事件會記錄在本機。API 呼叫摘要僅存於記憶體，應用程式結束後清除。</string>
+    <string name="about_debug_last_exit_prefix">最近一次異常結束：%1$s</string>
+    <string name="btn_debug_start_recording">啟用本機診斷日誌</string>
+    <string name="btn_debug_stop_recording">停止本機診斷日誌</string>
+    <string name="btn_debug_export">匯出診斷日誌</string>
+    <string name="toast_debug_recording_started">已啟用本機診斷日誌</string>
+    <string name="toast_debug_recording_stopped">已停止本機診斷日誌</string>
+    <string name="toast_debug_no_log">尚無可匯出的日誌</string>
+    <string name="toast_debug_stop_before_export">請先停止錄製後再匯出</string>
+    <string name="toast_debug_failed">操作失敗，請重試</string>
+    <string name="toast_debug_export_failed">匯出失敗</string>
+</resources>

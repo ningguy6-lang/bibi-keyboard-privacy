@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="model_test_title">測試模型</string>
+    <string name="model_test_cloud_hint">將內建的「一、二、三」語音送給目前的服務商，可能消耗帳戶額度。</string>
+    <string name="model_test_local_hint">在此裝置辨識內建的「一、二、三」語音。</string>
+    <string name="model_test_ai_hint">測試會向目前的服務商傳送一段內建短句，可能消耗帳戶額度。</string>
+    <string name="model_test_running">正在測試%1$s…</string>
+    <string name="model_test_config">請檢查服務位址、模型名稱和必要的金鑰。</string>
+    <string name="model_test_local_missing">請先安裝所選的離線模型。</string>
+    <string name="model_test_first_text">從開始到首段文字　%1$d 毫秒</string>
+    <string name="model_test_after_audio">語音送完到最終結果　%1$d 毫秒</string>
+    <string name="model_test_inference">辨識請求耗時　%1$d 毫秒</string>
+    <string name="model_test_transcript">辨識結果　%1$s</string>
+    <string name="model_test_quota">請檢查帳戶餘額、可用額度和請求頻率。</string>
+    <string name="model_test_not_found">請檢查服務位址、模型名稱及模型存取權限。</string>
+    <string name="model_test_timeout">等候模型回應逾時。</string>
+    <string name="model_test_service_error">伺服器發生錯誤，請稍後再試。</string>
+    <string name="model_test_rejected">伺服器拒絕了此請求，請檢查模型設定。</string>
+    <string name="model_test_empty">模型傳回空白文字。</string>
+    <string name="model_test_failed">測試失敗，請檢查所選模型和連線。</string>
+    <string name="model_test_ready">串流連線就緒　%1$d 毫秒</string>
+    <string name="model_test_headers">送出請求至首個回應標頭　%1$d 毫秒</string>
+</resources>

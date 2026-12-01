@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn_cancel">取消</string>
+    <string name="download_source_title">选择下载源</string>
+    <string name="download_source_github_official">GitHub 官方</string>
+    <string name="error_open_browser">无法打开浏览器</string>
+</resources>

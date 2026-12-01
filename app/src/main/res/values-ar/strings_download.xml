@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn_cancel">إلغاء</string>
+    <string name="download_source_title">اختر مصدر التنزيل</string>
+    <string name="download_source_github_official">GitHub (رسمي)</string>
+    <string name="error_open_browser">تعذّر فتح المتصفح</string>
+</resources>

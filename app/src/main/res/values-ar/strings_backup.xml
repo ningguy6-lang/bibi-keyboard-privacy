@@ -1,0 +1,70 @@
+<!-- Modified for the independent BiBi Keyboard Privacy edition. -->
+<resources>
+    <!-- Backup settings related strings -->
+
+    <!-- Backup settings -->
+    <string name="title_backup_settings">النسخ الاحتياطي والاستعادة</string>
+    <string name="btn_open_backup_settings">النسخ الاحتياطي والاستعادة</string>
+    <string name="section_file_backup">الملفات المحلية المشفّرة</string>
+    <string name="btn_export_to_file">تصدير إعدادات المظهر مشفّرة</string>
+    <string name="btn_import_from_file">استعادة إعدادات المظهر المشفّرة</string>
+
+    <string name="toast_export_success">تم التصدير: %1$s</string>
+    <string name="toast_export_failed">فشل التصدير</string>
+    <string name="toast_import_success">تم الاستيراد والتطبيق بنجاح</string>
+    <string name="toast_import_failed">فشل الاستيراد أو صيغة غير صحيحة</string>
+
+    <string name="tip_backup_appearance_only">تشمل النسخة سمة الإعدادات ونمط الواجهة وأيقونة التطبيق فقط.</string>
+    <string name="section_webdav_sync">نسخة الجهاز عبر WebDAV</string>
+    <string name="hint_webdav_url">عنوان WebDAV عبر HTTPS</string>
+    <string name="hint_webdav_username">اسم المستخدم (اختياري)</string>
+    <string name="hint_webdav_password">كلمة مرور تسجيل الدخول إلى WebDAV (عند الحاجة)</string>
+    <string name="btn_webdav_upload">رفع</string>
+    <string name="btn_webdav_download">استعادة</string>
+    <string name="toast_webdav_upload_success">تم الرفع إلى WebDAV</string>
+    <string name="webdav_manual_backup_description">تتضمن النسخة الإعدادات وملفات تعريف النماذج والتعليمات والإملاء والتسجيلات المحفوظة وسجل نصوص الحافظة وسجلات التشخيص اليدوية ونماذج الصوت والترجمة المثبتة. تُشفّر على جهازك قبل الرفع وتُستعاد بكلمة مرور الملف نفسها.</string>
+    <string name="webdav_invalid_https_url">أدخل عنوان WebDAV عبر HTTPS.</string>
+    <string name="webdav_operation_failed">تعذّر إكمال النقل عبر WebDAV. تحقق من الاتصال وأذونات الخادم ومساحة التخزين المتاحة.</string>
+    <string name="webdav_creating_device_backup">جارٍ تشفير النسخة الاحتياطية ورفعها…</string>
+    <string name="webdav_restoring_device_backup">جارٍ تنزيل النسخة الاحتياطية والتحقق منها واستعادتها…</string>
+    <string name="webdav_clipboard_title">حافظة WebDAV</string>
+    <string name="webdav_clipboard_description">بعد تأكيد الرفع، يُشفّر نص الحافظة ويُرسل إلى عنوان WebDAV أعلاه. يمكنك معاينة النص المستلم قبل نسخه.</string>
+    <string name="webdav_clipboard_upload">رفع نص الحافظة</string>
+    <string name="webdav_clipboard_download">استرداد نص الحافظة</string>
+    <string name="webdav_clipboard_destination">هل تريد تشفير نص الحافظة الحالي ورفعه إلى %1$s؟</string>
+    <string name="webdav_clipboard_no_text">لا يوجد نص عادي قابل للمشاركة في الحافظة.</string>
+    <string name="webdav_clipboard_uploaded">تم رفع نص الحافظة إلى WebDAV.</string>
+    <string name="webdav_clipboard_empty_remote">لا يوجد نص حافظة على WebDAV.</string>
+    <string name="webdav_clipboard_copy">نسخ إلى الحافظة</string>
+    <string name="webdav_encryption_password">كلمة مرور تشفير الملفات</string>
+    <string name="webdav_repeat_password">تأكيد كلمة مرور التشفير (للرفع)</string>
+    <string name="webdav_password_required">أدخل كلمة مرور لتشفير الملف قبل رفعه.</string>
+    <string name="webdav_password_mismatch">كلمتا مرور التشفير غير متطابقتين. أعد إدخالهما قبل الرفع.</string>
+    <string name="webdav_unreadable_file">تعذرت قراءة الملف. تحقّق من كلمة مرور التشفير ومن سلامة الملف.</string>
+    <string name="webdav_restore_password">أدخل كلمة مرور تشفير الملف التي عيّنتها عند النسخ الاحتياطي.</string>
+    <string name="webdav_device_missing">لم يتم العثور على نسخة احتياطية كاملة في مجلد WebDAV هذا.</string>
+    <string name="webdav_include_api_keys">تضمين مفاتيح API للخدمات</string>
+    <string name="webdav_device_upload">رفع نسخة كاملة</string>
+    <string name="webdav_device_restore">استعادة نسخة كاملة</string>
+    <string name="webdav_upload_confirmation">هل تريد رفع نسخة كاملة تشمل السجل المحفوظ والنماذج المحلية إلى %1$s؟ %2$s</string>
+    <string name="webdav_keys_included">تشمل النسخة مفاتيح الخدمات.</string>
+    <string name="webdav_keys_omitted">تُستبعد مفاتيح الخدمات من إعدادات النماذج. تُنسخ التعليمات والسجلات المحفوظة كما هي.</string>
+    <string name="webdav_restore_confirmation">هل تريد استبدال الإعدادات والسجل والصوت والنماذج المحلية بهذه النسخة؟ تُحفظ المفاتيح المضمّنة في مخزن مفاتيح الجهاز. عند غيابها تُحفظ مفاتيح الجهاز فقط للخدمات وملفات التعريف المطابقة.</string>
+    <string name="webdav_device_restored">تمت استعادة النسخة. أعد فتح لوحة المفاتيح لتطبيق الإعدادات.</string>
+
+    <string name="file_save_device">تصدير نسخة احتياطية كاملة مشفّرة</string>
+    <string name="file_restore_device">استعادة نسخة احتياطية كاملة من ملف</string>
+    <string name="file_backup_description">تتضمن النسخة الكاملة الإعدادات وملفات إعداد النماذج والتعليمات والسجل والتسجيلات المحفوظة والنماذج المحلية. يمكنك استعادة نسخة محلية أو نسخة WebDAV بكلمة مرور الملف نفسها، أو تصدير المظهر والأيقونة فقط.</string>
+    <string name="file_save_layout">تصدير التخطيط مشفّرًا</string>
+    <string name="file_restore_layout">استيراد تخطيط مشفّر</string>
+    <string name="file_edit_layout_json">تحرير تخطيط JSON</string>
+    <string name="file_layout_loaded">تم تحميل التخطيط. اضغط على حفظ لتطبيقه.</string>
+    <string name="file_save_diagnostics">تصدير سجل التشخيص مشفّرًا</string>
+    <string name="file_share_diagnostics">مشاركة سجل التشخيص المشفّر</string>
+    <string name="file_view_diagnostics">عرض سجل التشخيص المشفّر</string>
+    <string name="file_repeat_password">تأكيد كلمة مرور الملف</string>
+    <string name="file_password_mismatch">كلمتا المرور غير متطابقتين.</string>
+    <string name="file_unreadable">تحقق من كلمة المرور واكتمال الملف ومطابقة نوعه للعملية المحددة.</string>
+    <string name="file_processing">جارٍ معالجة الملف المشفّر…</string>
+    <string name="file_saved">تم حفظ الملف المشفّر.</string>
+</resources>

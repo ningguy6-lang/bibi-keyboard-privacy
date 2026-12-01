@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modified for the independent BiBi Keyboard Privacy edition. -->
+<resources>
+    <!-- デバッグログ関連文字列 - Debug logging related strings -->
+
+    <!-- Debug logging -->
+    <string name="about_debug_title">診断ログ</string>
+    <string name="about_debug_desc">診断は初期設定でオフです。手動で開始すると、診断イベントを端末に記録します。API 呼び出しの概要はメモリだけに保存され、アプリのプロセス終了時に消去されます。</string>
+    <string name="about_debug_last_exit_prefix">直近の異常終了: %1$s</string>
+    <string name="btn_debug_start_recording">ローカル診断ログを有効化</string>
+    <string name="btn_debug_stop_recording">ローカル診断ログを停止</string>
+    <string name="btn_debug_export">診断ログをエクスポート</string>
+    <string name="toast_debug_recording_started">ローカル診断ログを有効化しました</string>
+    <string name="toast_debug_recording_stopped">ローカル診断ログを停止しました</string>
+    <string name="toast_debug_no_log">エクスポートするログがありません</string>
+    <string name="toast_debug_stop_before_export">エクスポート前に記録を停止してください</string>
+    <string name="toast_debug_failed">操作失敗。再試行してください</string>
+    <string name="toast_debug_export_failed">エクスポートに失敗しました</string>
+</resources>

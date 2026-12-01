@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="model_test_title">اختبار النموذج</string>
+    <string name="model_test_cloud_hint">يرسل عينة صوتية مدمجة للأعداد واحد واثنان وثلاثة بالصينية إلى الخدمة المحددة. قد تُحتسب رسوم.</string>
+    <string name="model_test_local_hint">يتعرف على عينة الأعداد الصينية المدمجة على هذا الجهاز.</string>
+    <string name="model_test_ai_hint">يرسل الاختبار جملة قصيرة مدمجة إلى الخدمة المحددة. قد تُحتسب رسوم.</string>
+    <string name="model_test_running">جارٍ اختبار %1$s…</string>
+    <string name="model_test_config">تحقق من عنوان الخدمة واسم النموذج وبيانات الاعتماد المطلوبة.</string>
+    <string name="model_test_local_missing">ثبّت النموذج المحلي المحدد قبل الاختبار.</string>
+    <string name="model_test_first_text">ظهور أول نص بعد %1$d مللي ثانية</string>
+    <string name="model_test_after_audio">من نهاية الصوت إلى النتيجة %1$d مللي ثانية</string>
+    <string name="model_test_inference">استغرق طلب التعرف %1$d مللي ثانية</string>
+    <string name="model_test_transcript">النص الناتج · %1$s</string>
+    <string name="model_test_quota">تحقق من الرصيد والحصة وحدود معدل الطلبات.</string>
+    <string name="model_test_not_found">تحقق من عنوان الخدمة واسم النموذج وصلاحية الوصول إليه.</string>
+    <string name="model_test_timeout">انتهت مهلة انتظار استجابة النموذج.</string>
+    <string name="model_test_service_error">حدث خطأ في الخادم. أعد المحاولة لاحقًا.</string>
+    <string name="model_test_rejected">رفضت الخدمة الطلب. تحقق من إعدادات النموذج.</string>
+    <string name="model_test_empty">لم يُرجع النموذج نصًا.</string>
+    <string name="model_test_failed">فشل الاختبار. تحقق من النموذج والاتصال.</string>
+    <string name="model_test_ready">جاهزية جلسة البث خلال %1$d مللي ثانية</string>
+    <string name="model_test_headers">أول ترويسات الاستجابة بعد %1$d مللي ثانية</string>
+</resources>

@@ -1,0 +1,18 @@
+<!-- Modified for the independent BiBi Keyboard Privacy edition. -->
+<resources>
+    <!-- Debug logging related strings -->
+
+    <!-- Debug logging -->
+    <string name="about_debug_title">Diagnostics Log</string>
+    <string name="about_debug_desc">Diagnostics are off by default. Start a session here to record local troubleshooting events. API summaries are kept in memory until the app process exits.</string>
+    <string name="about_debug_last_exit_prefix">Latest abnormal exit: %1$s</string>
+    <string name="btn_debug_start_recording">Enable Local Diagnostic Logging</string>
+    <string name="btn_debug_stop_recording">Disable Local Diagnostic Logging</string>
+    <string name="btn_debug_export">Export Diagnostics Log</string>
+    <string name="toast_debug_recording_started">Local diagnostic logging enabled</string>
+    <string name="toast_debug_recording_stopped">Local diagnostic logging disabled</string>
+    <string name="toast_debug_no_log">No log to export</string>
+    <string name="toast_debug_stop_before_export">Stop recording before exporting</string>
+    <string name="toast_debug_failed">Operation failed. Please retry</string>
+    <string name="toast_debug_export_failed">Export failed</string>
+</resources>

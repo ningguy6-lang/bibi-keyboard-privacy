@@ -1,0 +1,252 @@
+// Modified for the independent BiBi Keyboard Privacy edition.
+package com.brycewg.asrkb.store
+
+import android.content.SharedPreferences
+import android.util.Log
+import androidx.core.content.edit
+import com.brycewg.asrkb.asr.LlmReasoningThreshold
+import com.brycewg.asrkb.asr.LlmVendor
+import com.brycewg.asrkb.asr.ReasoningMode
+import kotlinx.serialization.json.Json
+
+/**
+ * LLM 供应商配置读写与 Effective 配置推导（从 [Prefs] 中拆出）。
+ *
+ * 存储约定：
+ * - 内置供应商以 `llm_vendor_{id}_*` 形式保存独立配置
+ */
+internal object PrefsLlmVendorStore {
+    private const val TAG = "Prefs"
+
+    fun getLlmVendorModel(sp: SharedPreferences, vendor: LlmVendor): String {
+        val key = "llm_vendor_${vendor.id}_model"
+        val stored = sp.getString(key, null)
+        // 如果未设置，返回供应商默认模型
+        return stored ?: vendor.defaultModel
+    }
+
+    fun setLlmVendorModel(sp: SharedPreferences, vendor: LlmVendor, model: String) {
+        val key = "llm_vendor_${vendor.id}_model"
+        sp.edit { putString(key, model.trim()) }
+    }
+
+    fun getLlmVendorTemperature(sp: SharedPreferences, vendor: LlmVendor): Float {
+        val key = "llm_vendor_${vendor.id}_temperature"
+        return sp.getFloat(key, Prefs.DEFAULT_LLM_TEMPERATURE)
+    }
+
+    fun setLlmVendorTemperature(sp: SharedPreferences, vendor: LlmVendor, temperature: Float) {
+        val key = "llm_vendor_${vendor.id}_temperature"
+        sp.edit {
+            putFloat(key, temperature.coerceIn(vendor.temperatureMin, vendor.temperatureMax))
+        }
+    }
+
+    private fun getLlmVendorReasoningEnabled(sp: SharedPreferences, vendor: LlmVendor): Boolean {
+        val key = "llm_vendor_${vendor.id}_reasoning_enabled"
+        return try {
+            sp.getBoolean(key, false)
+        } catch (_: ClassCastException) {
+            false
+        }
+    }
+
+    fun getLlmVendorReasoningCharThreshold(sp: SharedPreferences, vendor: LlmVendor): Int {
+        val key = "llm_vendor_${vendor.id}_reasoning_char_threshold"
+        if (sp.contains(key)) {
+            return try {
+                LlmReasoningThreshold.coerce(sp.getInt(key, LlmReasoningThreshold.NEVER))
+            } catch (_: ClassCastException) {
+                LlmReasoningThreshold.NEVER
+            }
+        }
+        return LlmReasoningThreshold.fromLegacyEnabled(getLlmVendorReasoningEnabled(sp, vendor))
+    }
+
+    fun setLlmVendorReasoningCharThreshold(sp: SharedPreferences, vendor: LlmVendor, threshold: Int) {
+        val key = "llm_vendor_${vendor.id}_reasoning_char_threshold"
+        sp.edit { putInt(key, LlmReasoningThreshold.coerce(threshold)) }
+    }
+
+    fun getLlmVendorCustomReasoningParamsEnabled(sp: SharedPreferences, vendor: LlmVendor): Boolean {
+        val key = "llm_vendor_${vendor.id}_custom_reasoning_params"
+        return sp.getBoolean(key, false)
+    }
+
+    fun setLlmVendorCustomReasoningParamsEnabled(
+        sp: SharedPreferences,
+        vendor: LlmVendor,
+        enabled: Boolean
+    ) {
+        val key = "llm_vendor_${vendor.id}_custom_reasoning_params"
+        sp.edit { putBoolean(key, enabled) }
+    }
+
+    fun getLlmVendorModels(
+        sp: SharedPreferences,
+        json: Json,
+        vendor: LlmVendor
+    ): List<String> {
+        val key = "llm_vendor_${vendor.id}_models_json"
+        val fallback = vendor.models
+        val raw = sp.getString(key, "") ?: ""
+        if (raw.isBlank()) return fallback
+        return try {
+            val parsed = json.decodeFromString<List<String>>(raw)
+            val cleaned = parsed.map { it.trim() }.filter { it.isNotBlank() }.distinct()
+            if (cleaned.isEmpty()) fallback else cleaned
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to parse LLM vendor models JSON", e)
+            fallback
+        }
+    }
+
+    fun setLlmVendorModels(
+        sp: SharedPreferences,
+        json: Json,
+        vendor: LlmVendor,
+        models: List<String>
+    ) {
+        val key = "llm_vendor_${vendor.id}_models_json"
+        val cleaned = models.map { it.trim() }.filter { it.isNotBlank() }.distinct()
+        try {
+            val raw = json.encodeToString(cleaned)
+            sp.edit { putString(key, raw) }
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to serialize LLM vendor models", e)
+        }
+    }
+
+    fun setLlmVendorModelsJson(sp: SharedPreferences, vendor: LlmVendor, raw: String) {
+        val key = "llm_vendor_${vendor.id}_models_json"
+        sp.edit { putString(key, raw.trim()) }
+    }
+
+    private fun getStoredLlmVendorReasoningParamsOnJson(sp: SharedPreferences, vendor: LlmVendor): String {
+        val key = "llm_vendor_${vendor.id}_reasoning_on_json"
+        return sp.getString(key, "") ?: ""
+    }
+
+    fun getLlmVendorReasoningParamsOnJson(sp: SharedPreferences, vendor: LlmVendor): String = getStoredLlmVendorReasoningParamsOnJson(sp, vendor)
+        .ifBlank { defaultReasoningParamsOnJson(vendor) }
+
+    fun setLlmVendorReasoningParamsOnJson(sp: SharedPreferences, vendor: LlmVendor, json: String) {
+        val key = "llm_vendor_${vendor.id}_reasoning_on_json"
+        sp.edit { putString(key, json.trim()) }
+    }
+
+    private fun getStoredLlmVendorReasoningParamsOffJson(sp: SharedPreferences, vendor: LlmVendor): String {
+        val key = "llm_vendor_${vendor.id}_reasoning_off_json"
+        return sp.getString(key, "") ?: ""
+    }
+
+    fun getLlmVendorReasoningParamsOffJson(sp: SharedPreferences, vendor: LlmVendor): String = getStoredLlmVendorReasoningParamsOffJson(sp, vendor)
+        .ifBlank { defaultReasoningParamsOffJson(vendor) }
+
+    fun setLlmVendorReasoningParamsOffJson(sp: SharedPreferences, vendor: LlmVendor, json: String) {
+        val key = "llm_vendor_${vendor.id}_reasoning_off_json"
+        sp.edit { putString(key, json.trim()) }
+    }
+
+    fun getEffectiveLlmConfig(prefs: Prefs, sp: SharedPreferences): Prefs.EffectiveLlmConfig? = getEffectiveLlmConfigForVendor(prefs, sp, prefs.llmVendor, modelOverride = null)
+
+    /**
+     * 解析指定供应商的有效配置（不依赖当前激活供应商）。
+     *
+     * @param modelOverride 显式模型名；为空时回退该供应商的已选/默认模型。
+     * @param customProviderId 自定义供应商配置 ID；为空时使用当前激活配置。
+     */
+    fun getEffectiveLlmConfigForVendor(
+        prefs: Prefs,
+        sp: SharedPreferences,
+        vendor: LlmVendor,
+        modelOverride: String?,
+        customProviderId: String? = null
+    ): Prefs.EffectiveLlmConfig? = when (vendor) {
+        LlmVendor.TYPESAFE -> null
+        LlmVendor.CUSTOM -> {
+            // 自定义供应商：使用用户配置的 LlmProvider
+            val provider = if (customProviderId == null) {
+                prefs.getActiveLlmProvider()
+            } else {
+                prefs.getLlmProviders().firstOrNull { it.id == customProviderId }
+            }
+            if (provider != null && provider.endpoint.isNotBlank()) {
+                Prefs.EffectiveLlmConfig(
+                    endpoint = provider.endpoint,
+                    apiKey = provider.apiKey,
+                    model = modelOverride?.trim().takeUnless { it.isNullOrEmpty() } ?: provider.model,
+                    temperature = provider.temperature,
+                    vendor = vendor,
+                    reasoningCharThreshold = provider.resolvedReasoningCharThreshold(),
+                    useCustomReasoningParams = provider.useCustomReasoningParams,
+                    reasoningParamsOnJson = provider.reasoningParamsOnJson,
+                    reasoningParamsOffJson = provider.reasoningParamsOffJson
+                )
+            } else {
+                null
+            }
+        }
+        else -> {
+            // 内置供应商：使用预设端点 + 用户 API Key + 用户选择的模型
+            val apiKey = prefs.getLlmVendorApiKey(vendor)
+            val model = modelOverride?.trim().takeUnless { it.isNullOrEmpty() }
+                ?: getLlmVendorModel(sp, vendor).ifBlank { vendor.defaultModel }
+            if (apiKey.isBlank()) {
+                null // 需要 API Key 但未配置
+            } else {
+                Prefs.EffectiveLlmConfig(
+                    endpoint = vendor.endpoint,
+                    apiKey = apiKey,
+                    model = model,
+                    temperature = getLlmVendorTemperature(sp, vendor),
+                    vendor = vendor,
+                    reasoningCharThreshold = getLlmVendorReasoningCharThreshold(sp, vendor),
+                    useCustomReasoningParams = resolveUseCustomReasoningParams(
+                        sp,
+                        vendor,
+                        model,
+                    ),
+                    reasoningParamsOnJson = getLlmVendorReasoningParamsOnJson(sp, vendor),
+                    reasoningParamsOffJson = getLlmVendorReasoningParamsOffJson(sp, vendor)
+                )
+            }
+        }
+    }
+
+    private fun defaultReasoningParamsOnJson(vendor: LlmVendor): String = when (vendor.reasoningMode) {
+        ReasoningMode.ENABLE_THINKING -> """{"enable_thinking":true}"""
+        ReasoningMode.THINKING_TYPE -> """{"thinking":{"type":"enabled"}}"""
+        ReasoningMode.REASONING_EFFORT -> """{"reasoning_effort":"medium"}"""
+        ReasoningMode.MODEL_SELECTION,
+        ReasoningMode.NONE -> Prefs.DEFAULT_CUSTOM_REASONING_PARAMS_ON_JSON
+    }
+
+    private fun defaultReasoningParamsOffJson(vendor: LlmVendor): String = when (vendor) {
+        LlmVendor.CEREBRAS -> """{"reasoning_effort":"low"}"""
+        else -> when (vendor.reasoningMode) {
+            ReasoningMode.ENABLE_THINKING -> """{"enable_thinking":false}"""
+            ReasoningMode.THINKING_TYPE -> """{"thinking":{"type":"disabled"}}"""
+            ReasoningMode.REASONING_EFFORT -> """{"reasoning_effort":"none"}"""
+            ReasoningMode.MODEL_SELECTION,
+            ReasoningMode.NONE -> Prefs.DEFAULT_CUSTOM_REASONING_PARAMS_OFF_JSON
+        }
+    }
+
+    private fun resolveUseCustomReasoningParams(
+        sp: SharedPreferences,
+        vendor: LlmVendor,
+        model: String
+    ): Boolean {
+        if (isBuiltinLlmPresetModel(vendor, model)) return false
+        return getLlmVendorCustomReasoningParamsEnabled(sp, vendor)
+    }
+
+    private fun isBuiltinLlmPresetModel(
+        vendor: LlmVendor,
+        model: String
+    ): Boolean {
+        if (model.isBlank()) return false
+        return vendor.models.contains(model)
+    }
+}

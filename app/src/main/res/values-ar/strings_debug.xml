@@ -1,0 +1,18 @@
+<!-- Modified for the independent BiBi Keyboard Privacy edition. -->
+<resources>
+    <!-- Debug logging related strings -->
+
+    <!-- Debug logging -->
+    <string name="about_debug_title">سجل التشخيص</string>
+    <string name="about_debug_desc">التشخيص متوقف افتراضيًا. ابدأ جلسة لتسجيل أحداث التشخيص محليًا. تبقى ملخصات طلبات API في الذاكرة حتى انتهاء عملية التطبيق.</string>
+    <string name="about_debug_last_exit_prefix">آخر خروج غير طبيعي: %1$s</string>
+    <string name="btn_debug_start_recording">تفعيل تسجيل التشخيص المحلي</string>
+    <string name="btn_debug_stop_recording">إيقاف تسجيل التشخيص المحلي</string>
+    <string name="btn_debug_export">تصدير سجل التشخيص</string>
+    <string name="toast_debug_recording_started">تم تفعيل تسجيل التشخيص المحلي</string>
+    <string name="toast_debug_recording_stopped">تم إيقاف تسجيل التشخيص المحلي</string>
+    <string name="toast_debug_no_log">لا يوجد سجل للتصدير</string>
+    <string name="toast_debug_stop_before_export">أوقف التسجيل قبل التصدير</string>
+    <string name="toast_debug_failed">فشلت العملية. أعد المحاولة</string>
+    <string name="toast_debug_export_failed">فشل التصدير</string>
+</resources>

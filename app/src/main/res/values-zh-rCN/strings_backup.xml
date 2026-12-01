@@ -1,0 +1,70 @@
+<!-- Modified for the independent BiBi Keyboard Privacy edition. -->
+<resources>
+    <!-- 备份设置相关字符串 - Backup settings related strings -->
+
+    <!-- Backup settings -->
+    <string name="title_backup_settings">备份与恢复</string>
+    <string name="btn_open_backup_settings">备份与恢复</string>
+    <string name="section_file_backup">本地加密文件</string>
+    <string name="btn_export_to_file">导出加密外观设置</string>
+    <string name="btn_import_from_file">恢复加密外观设置</string>
+
+    <string name="toast_export_success">已导出：%1$s</string>
+    <string name="toast_export_failed">导出失败</string>
+    <string name="toast_import_success">导入成功，已应用</string>
+    <string name="toast_import_failed">导入失败或格式不正确</string>
+
+    <string name="tip_backup_appearance_only">仅导入和导出设置主题、界面风格和应用图标。</string>
+    <string name="section_webdav_sync">WebDAV 换机备份</string>
+    <string name="hint_webdav_url">HTTPS WebDAV 地址</string>
+    <string name="hint_webdav_username">用户名（可选）</string>
+    <string name="hint_webdav_password">WebDAV 登录密码（按需填写）</string>
+    <string name="btn_webdav_upload">上传</string>
+    <string name="btn_webdav_download">恢复</string>
+    <string name="toast_webdav_upload_success">已上传到 WebDAV</string>
+    <string name="webdav_manual_backup_description">可迁移设置、模型配置、提示词、已保存的听写与录音、剪贴板文字历史、手动诊断日志，以及已安装的语音和翻译模型。上传前在本机加密，换机时用同一文件密码恢复。</string>
+    <string name="webdav_invalid_https_url">请输入 HTTPS WebDAV 地址。</string>
+    <string name="webdav_operation_failed">WebDAV 操作未完成，请检查网络、服务器权限和剩余存储空间。</string>
+    <string name="webdav_creating_device_backup">正在加密并上传完整备份…</string>
+    <string name="webdav_restoring_device_backup">正在下载、校验并恢复完整备份…</string>
+    <string name="webdav_clipboard_title">WebDAV 剪贴板</string>
+    <string name="webdav_clipboard_description">确认上传后，当前剪贴板文本会加密发送到上方的 WebDAV。获取的文本可先预览，再决定是否复制。</string>
+    <string name="webdav_clipboard_upload">上传剪贴板文本</string>
+    <string name="webdav_clipboard_download">获取剪贴板文本</string>
+    <string name="webdav_clipboard_destination">将当前剪贴板文本加密后上传到 %1$s？</string>
+    <string name="webdav_clipboard_no_text">当前剪贴板没有可上传的普通文本。</string>
+    <string name="webdav_clipboard_uploaded">已将剪贴板文本上传到 WebDAV。</string>
+    <string name="webdav_clipboard_empty_remote">WebDAV 上没有可获取的剪贴板文本。</string>
+    <string name="webdav_clipboard_copy">复制到剪贴板</string>
+    <string name="webdav_encryption_password">文件加密密码</string>
+    <string name="webdav_repeat_password">确认加密密码（上传时填写）</string>
+    <string name="webdav_password_required">请先设置文件加密密码，再上传。</string>
+    <string name="webdav_password_mismatch">两次加密密码不一致，请重新确认后上传。</string>
+    <string name="webdav_unreadable_file">无法读取文件。请检查加密密码是否正确、文件是否完整。</string>
+    <string name="webdav_restore_password">请输入备份时设置的文件加密密码。</string>
+    <string name="webdav_device_missing">此 WebDAV 目录中没有找到完整备份。</string>
+    <string name="webdav_include_api_keys">备份服务商 API Key</string>
+    <string name="webdav_device_upload">上传完整备份</string>
+    <string name="webdav_device_restore">恢复完整备份</string>
+    <string name="webdav_upload_confirmation">将完整备份上传到 %1$s？包括应用内已保存的历史和离线模型。%2$s</string>
+    <string name="webdav_keys_included">这次包含服务商密钥。</string>
+    <string name="webdav_keys_omitted">本次排除模型配置里的服务商密钥。提示词和已保存的历史按原样备份。</string>
+    <string name="webdav_restore_confirmation">将用备份替换本机设置、历史、录音和离线模型。备份中的密钥会恢复到本机密钥库。若备份未包含密钥，只有原服务地址和配置匹配的本机密钥会保留。</string>
+    <string name="webdav_device_restored">已恢复完整备份。重新打开输入法即可使用恢复的设置。</string>
+
+    <string name="file_save_device">导出加密完整备份</string>
+    <string name="file_restore_device">从文件恢复完整备份</string>
+    <string name="file_backup_description">完整备份包含设置、模型配置、提示词、已保存的历史和录音，以及离线模型。本地和 WebDAV 的完整备份都能在这里用原密码恢复。也可以单独备份主题、界面风格和图标。</string>
+    <string name="file_save_layout">导出加密布局</string>
+    <string name="file_restore_layout">导入加密布局</string>
+    <string name="file_edit_layout_json">编辑布局 JSON</string>
+    <string name="file_layout_loaded">布局已载入，点击「保存」即可应用。</string>
+    <string name="file_save_diagnostics">导出加密诊断日志</string>
+    <string name="file_share_diagnostics">分享加密诊断日志</string>
+    <string name="file_view_diagnostics">查看加密诊断日志</string>
+    <string name="file_repeat_password">确认文件密码</string>
+    <string name="file_password_mismatch">两次输入的密码不一致。</string>
+    <string name="file_unreadable">无法打开。请检查密码、文件是否完整，以及是否选对了文件类型。</string>
+    <string name="file_processing">正在处理加密文件…</string>
+    <string name="file_saved">加密文件已保存。</string>
+</resources>
